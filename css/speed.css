@@ -88,6 +88,8 @@
   display: inline-block;
   animation: jit .12s 5;
 }
+.sums .bits { display: block; font: 700 clamp(.85rem,1.3vw,1.05rem) var(--mono); letter-spacing: .02em; margin: 0 0 8px; opacity: .8 }
+.sums .bits u { text-decoration: none; background: #c4202f; color: #fff; border-radius: 3px }
 @keyframes jit {
   50% { transform: translate(2px,-3px) }
 }

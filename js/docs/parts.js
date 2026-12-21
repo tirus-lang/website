@@ -10,4 +10,5 @@ export function sample(k) {
 // A tested sample that the compiler turns down, with its message
 export const refused = (k, msg) => sample(k) + `<p class="out no" aria-label="Compiler error">error[${CODE[k].err}]: ${msg}</p>`;
 export const code = s => `<code>${s.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</code>`;
-export const table = rows => `<table><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>`;
+// The first cell of each row is its heading. Pass head (a list of column names) to add a header row.
+export const table = (rows, head) => `<table>${head ? `<thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead>` : ""}<tbody>${rows.map(([a, ...rest]) => `<tr><th scope="row">${a}</th>${rest.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;

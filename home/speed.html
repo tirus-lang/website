@@ -15,7 +15,7 @@
           <li>Every test prints the same output in all three languages.</li>
         </ul>
       </details>
-      <p class="fine">We didn’t win every test. C and Rust were both faster at graph search, like finding who knows who in a social network.</p>
+      <p class="fine">We didn’t win every test. C and Rust were both faster at graph search, like finding who knows who in a social network. <a href="benchmarks.html">See every test</a>.</p>
     </div>
     <div class="stage" data-pose="speed" data-say="No sugar. I’m in a hurry."></div>
   </div>
@@ -25,9 +25,9 @@
     <p>Tirus always adds in the same order, so you get the same result, bit for bit. Pick a number of cores and compare.</p>
     <div class="cores" role="group" aria-label="Number of cores" id="cores"></div>
     <div class="sums">
-      <div><span>Split evenly between cores</span><output id="naive"></output><small id="naiveNote"></small></div>
-      <div class="good"><span>Tirus <code>||> sum()</code></span><output id="tree"></output><small>All 64 bits match, every time.</small></div>
+      <div><span>Split evenly between cores</span><output id="naive"></output><code class="bits" id="naiveBits"></code><small id="naiveNote"></small></div>
+      <div class="good"><span>Tirus <code>||> sum()</code></span><output id="tree"></output><code class="bits" id="treeBits"></code><small>All 64 bits match, every time.</small></div>
     </div>
-    <p class="fine">This really adds up 200,000 numbers in your browser, splitting the work the way each method would. Same doesn’t mean exact: both answers are still rounded.</p>
+    <p class="fine">This really adds up 200,000 numbers in your browser, splitting the work the way each method would. Below each answer are its 64 bits, in hex. Same doesn’t mean exact: both answers are still rounded.</p>
   </div>
 </section>

@@ -20,12 +20,20 @@ function treeSum(cores) {
   return fold(parts);
 }
 const base = String(naive(1));
+// The 64 bits of a double, in hex, with the digits that differ from one core marked
+const hex = x => { const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, x); return "0x" + d.getBigUint64(0).toString(16).padStart(16, "0"); };
+function bits(out, x, from) {
+  const v = hex(x); out.replaceChildren();
+  [...v].forEach((ch, i) => out.append(ch === from[i] ? ch : el("u", { textContent: ch })));
+}
 function setCores(n) {
   $$("#cores button").forEach(b => b.setAttribute("aria-pressed", +b.textContent === n));
   const v = String(naive(n)), out = $("#naive"); let i = 0; while (i < v.length && v[i] === base[i]) i++;
   out.textContent = v.slice(0, i); if (i < v.length) out.append(el("u", { textContent: v.slice(i) }));
   $("#naiveNote").textContent = n === 1 ? "One core: this is the starting point." : v === base ? "Matches one core this time." : "Same numbers, but not the same answer as one core.";
+  bits($("#naiveBits"), naive(n), hex(naive(1)));
   $("#tree").textContent = String(treeSum(n));
+  bits($("#treeBits"), treeSum(n), hex(treeSum(1)));
 }
 for (const n of [1, 2, 4, 8, 16]) $("#cores").append(el("button", { textContent: n, onclick: () => setCores(n) }));
 setCores(8);

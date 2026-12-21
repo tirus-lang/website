@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks | Tirus</title>
+<meta name="description" content="Tirus, C and Rust on 13 tests, single-threaded and on 16 threads: every result, including the ones Tirus loses.">
+{{ shared/head.html }}
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/bench.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#tests">Skip to content</a>
+
+{{ shared/header.html }}
+<nav class="rail" aria-label="Sections"></nav>
+
+<main>
+{{ bench/top.html }}
+
+{{ bench/tests.html }}
+
+{{ bench/why.html }}
+
+{{ bench/measured.html }}
+</main>
+<script type="module" src="js/bench.js"></script>
+</body>
+</html>

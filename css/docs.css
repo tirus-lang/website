@@ -81,6 +81,7 @@ aside {
   border-bottom: 2px solid #ecd6a6;
 }
 #page th { white-space: nowrap }
+#page thead th { text-align: left; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7 }
 #page td code, #page th code { font-weight: 700 }
 .oven {
   background: var(--wine);

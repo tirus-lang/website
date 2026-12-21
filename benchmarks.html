@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- Built from pages/benchmarks.html by build.py. Edit the parts, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks | Tirus</title>
+<meta name="description" content="Tirus, C and Rust on 13 tests, single-threaded and on 16 threads: every result, including the ones Tirus loses.">
+<meta name="robots" content="noindex"><!-- remove at launch -->
+<meta name="theme-color" content="#5a1230">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/bench.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#tests">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="./#top"><img src="logo.svg" alt="" width="30" height="30">Tirus</a>
+  <nav aria-label="Main"><a href="./#numbers">Numbers</a><a href="./#words">Language</a><a href="./#speed">Speed</a><a href="./#proof">Proof</a><a href="docs.html">Docs</a></nav>
+  <a class="btn small" href="./#start">Get Tirus</a>
+</header>
+<nav class="rail" aria-label="Sections"></nav>
+
+<main>
+<section id="top" class="score" data-name="Benchmarks" data-bg="cocoa">
+  <div class="in">
+    <p class="kicker">Benchmarks</p>
+    <h1 data-split>Every test. Wins and losses.</h1>
+    <p class="lead">All 13 tests behind the average, including the ones Tirus loses.</p>
+    <dl class="tally" id="tally"></dl>
+    <p class="row"><a class="btn" href="#tests">See the tests</a><a class="btn ghost" href="#why">Why it’s fast</a></p>
+  </div>
+</section>
+
+<section id="tests" data-name="The tests" data-bg="cream">
+  <div class="in board">
+    <h2 data-split>13 tests, one by one.</h2>
+    <p class="lead">The same algorithm in Tirus, C and Rust, printing the same output. Each bar is Tirus’s speed compared with the other language. The line is the same speed: past it, Tirus is faster. Dark bars are more than 5% faster, light ones within 5%.</p>
+    <div class="pick">
+      <div role="group" aria-label="Threads"><button data-threads="one">Single-threaded</button><button data-threads="many">Multithreaded</button></div>
+      <div role="group" aria-label="Compare with"><button data-vs="c">vs C</button><button data-vs="rust">vs Rust</button></div>
+    </div>
+    <p class="sum" id="sum" aria-live="polite"></p>
+    <ol class="tests" id="board"></ol>
+    <p class="fine">Medium size. Multithreaded means 16 threads for all three languages. Times are the median of two runs.</p>
+  </div>
+</section>
+
+<section id="why" data-name="Why it’s fast" data-bg="yellow">
+  <div class="in board">
+    <h2 data-split>Fast, with the checks left on.</h2>
+    <p class="lead">Every test above ran with bounds checks and overflow checks switched on, in Tirus’s release build. This is how it keeps up anyway.</p>
+    <ul class="cards">
+      <li><b>Checks it can prove away</b>When the compiler can prove an index is always in range, as in <code>for i in 0..n</code> over a list of length <code>n</code>, it drops that bounds check. The ones it can’t prove stay.</li>
+      <li><b>Struct of arrays, built in</b>A <code>slab</code> stores each field in its own array, so a loop over one field reads memory in order and fills whole SIMD registers. That’s where the big n-body wins come from.</li>
+      <li><b>No aliasing guesswork</b>Ownership means two names can’t change the same data at once. The compiler knows it, so it can tell LLVM which pointers never overlap. In C you’d need <code>restrict</code>, and you’d have to be right.</li>
+      <li><b>A lean runtime</b>Small allocation headers, no garbage collector, and memory freed the moment its owner is done.</li>
+    </ul>
+    <p class="fine">Where it’s slower: graph search and the hash-map database still trail C. Graph code indexes through other arrays, so more bounds checks survive, and Tirus’s maps keep insertion order, which costs a little extra work on every lookup.</p>
+  </div>
+</section>
+
+<section id="measured" data-name="How we measured" data-bg="wine">
+  <div class="in board">
+    <h2 data-split>How we measured.</h2>
+    <ul class="how-list">
+      <li>An AMD Ryzen 7 260 laptop (8 cores, 16 threads) running Windows 11.</li>
+      <li>C with Clang 23.1 (<code>-O3 -march=native</code>), Rust 1.100 (<code>opt-level=3</code>, <code>target-cpu=native</code>), Tirus with <code>--release -O3 --march native</code>. All three use LLVM, so the comparison is about the code each language produces, not about the backend.</li>
+      <li>No fast-math in any language, and Tirus keeps its overflow and bounds checks on.</li>
+      <li>Each test times only the work itself, not start-up or creating the input. Times are the median of two runs.</li>
+      <li>Every test prints the same output in all three languages, checked bit for bit.</li>
+      <li>The averages are geometric means, the usual way to average speed ratios.</li>
+    </ul>
+    <p class="fine">These figures come from a development build. We’ll measure again before release.</p>
+  </div>
+  <div class="in bench-foot">
+    <footer>
+      <p class="bigname" aria-hidden="true">Tirus</p>
+      <nav class="links" aria-label="Footer">
+        <div><b>Learn</b><a href="docs.html#start">Getting started</a><a href="docs.html#ownership">Ownership</a><a href="docs.html#cores">Many cores</a></div>
+        <div><b>Look it up</b><a href="docs.html#cli">Command line</a><a href="docs.html#errors">Error codes</a><a href="docs.html#std">Standard library</a></div>
+        <div><b>Project</b><a href="roadmap.html">Roadmap</a><a href="benchmarks.html">Benchmarks</a><span>GitHub, from launch day</span></div>
+      </nav>
+      <p>Preview of the launch site. The speed figures will be measured again before release.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script type="module" src="js/bench.js"></script>
+</body>
+</html>
