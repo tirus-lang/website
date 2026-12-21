@@ -1,0 +1,62 @@
+/* Colours, fonts and plain text */
+:root {
+  --yellow: #ffc83d;
+  --wine: #5a1230;
+  --pink: #ff9fb2;
+  --cocoa: #2a1512;
+  --cream: #fff3d6;
+  --pistachio: #c3da6c;
+  --red: #e5383b;
+  --fat: "Bagel Fat One","Arial Black",sans-serif;
+  --sans: Figtree,system-ui,sans-serif;
+  --mono: "JetBrains Mono",Consolas,monospace;
+  --spring: cubic-bezier(.3,1.7,.5,1);
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body {
+  margin: 0;
+  background: var(--wine);
+  color: var(--wine);
+  font: 500 18px/1.5 var(--sans);
+  overflow-x: clip;
+}
+h1, h2, h3 {
+  font-family: var(--fat);
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(3rem,6.4vw,6.2rem);
+  line-height: .94;
+  letter-spacing: -.02em;
+  margin-bottom: .32em;
+}
+h3 { font-size: clamp(1.8rem,3vw,2.6rem); line-height: 1 }
+p { margin: 0 0 1em; max-width: 36em }
+.lead { font-size: clamp(1.2rem,1.6vw,1.45rem); line-height: 1.38 }
+code, pre, output { font-family: var(--mono); font-variant-ligatures: none }
+p code { font-size: .88em; font-weight: 700 }
+.fine { font-size: .88rem; opacity: .88 }
+.how { font-size: .88rem; margin: 0 0 1em; max-width: 40em }
+.how summary { cursor: pointer; font-weight: 700; width: fit-content }
+.how ul { margin: 10px 0 0; padding-left: 1.2em; opacity: .88 }
+.how li { margin-bottom: 4px }
+a { color: inherit }
+h1, h2, h3 { scroll-margin-top: 110px }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 8px }
+.w { display: inline-block; white-space: nowrap }
+.l { display: inline-block; transform-origin: 50% 92%; transition: transform .7s var(--spring), opacity .2s }
+.js [data-split]:not(.on) .l { transform: translateY(.7em) scale(1.25,.1); opacity: 0 }
+.js [data-split] .l { transition-delay: calc(var(--i)*22ms) }
+.js [data-split].done .l { transition-delay: 0s; transition-duration: .35s }
+
+@media (max-width:900px) {
+  body { font-size: 17px }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none!important; transition: none!important }
+}

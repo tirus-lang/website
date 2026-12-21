@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Built from pages/404.html by build.py. Edit the parts, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Tirus</title>
+<!-- PRE-LAUNCH: links here are relative, so they work for a missing page at the top level only.
+     Once the web address is known, make them start with "/" (or the site's folder). -->
+<meta name="robots" content="noindex"><!-- remove at launch -->
+<meta name="theme-color" content="#5a1230">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/misu.css">
+<link rel="stylesheet" href="css/hero.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#lost">Skip to content</a>
+<canvas id="slice" aria-hidden="true"></canvas>
+<p id="say" aria-hidden="true"></p>
+
+<header class="nav">
+  <a class="brand" href="./#top"><img src="logo.svg" alt="" width="30" height="30">Tirus</a>
+  <nav aria-label="Main"><a href="./#numbers">Numbers</a><a href="./#words">Language</a><a href="./#speed">Speed</a><a href="./#proof">Proof</a><a href="docs.html">Docs</a></nav>
+  <a class="btn small" href="./#start">Get Tirus</a>
+</header>
+
+<main>
+<section id="lost" class="hero lost" data-name="Lost" data-bg="wine">
+  <h1 data-split>Someone ate this page.</h1>
+  <div class="in hero-copy">
+    <p class="lead">It was here a moment ago. Now there are only crumbs.</p>
+    <p>The link may be old, or the address may have a typo. Everything else is still on the plate.</p>
+    <p class="row"><a class="btn" href="index.html">Take me home</a><a class="btn ghost" href="docs.html">Read the docs</a></p>
+  </div>
+  <div class="stage" data-pose="plan" data-say="Wasn’t me. Probably."></div>
+</section>
+</main>
+<script type="module" src="js/lost.js"></script>
+</body>
+</html>

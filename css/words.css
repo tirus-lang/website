@@ -1,0 +1,27 @@
+/* Four words */
+#words .code { background: var(--wine) }
+.words {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin: 26px 0 18px;
+}
+.words button {
+  font: 500 1rem/1.3 var(--sans);
+  text-align: left;
+  color: inherit;
+  background: #722345;
+  border: 0;
+  border-radius: 18px;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: background .2s,color .2s,scale .4s var(--spring);
+}
+.words b { display: block; font: 700 1.35rem var(--mono); color: var(--yellow) }
+.words button:hover { scale: 1.025 }
+.words button[aria-pressed=true] { background: var(--yellow); color: var(--cocoa) }
+.words [aria-pressed=true] b { color: inherit }
+
+@media (max-width:520px) {
+  .words button { padding: 11px 12px; font-size: .94rem }
+}

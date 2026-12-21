@@ -1,0 +1,46 @@
+/* Code boxes and program output */
+.code {
+  background: var(--cocoa);
+  color: var(--cream);
+  border-radius: 26px;
+  padding: 26px 28px;
+  margin: 0;
+  font-size: clamp(.82rem,1.05vw,1rem);
+  line-height: 1.62;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8a6a5c transparent;
+  box-shadow: 0 8px 0 rgb(0 0 0/.25);
+}
+.code em { font-style: normal; color: #ff9fb2 }
+.code q { quotes: none; color: var(--pistachio) }
+.code i { opacity: .7 }
+.code mark {
+  background: none;
+  color: var(--yellow);
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 1px 5px;
+  margin: 0 -5px;
+  display: inline-block;
+  transition: scale .4s var(--spring),background .2s,color .2s;
+}
+.code.sel code { color: rgb(255 243 214/.55) }
+.code.sel mark.hit { background: var(--yellow); color: var(--cocoa); scale: 1.16 }
+.out {
+  font: 700 1rem/1.5 var(--mono);
+  background: var(--cream);
+  color: var(--cocoa);
+  border-radius: 0 0 18px 18px;
+  padding: 20px 24px 12px;
+  margin: -4px 28px 0;
+  position: relative;
+  z-index: -1;
+}
+.brag { font: 400 clamp(1.5rem,2.3vw,2.1rem)/1.12 var(--fat); margin: 34px 0 18px }
+.out { overflow-wrap: anywhere }
+.code b { color: #ffc83d }
+
+@media (max-width:520px) {
+  .code { padding: 20px 18px; border-radius: 20px; font-size: .78rem }
+}

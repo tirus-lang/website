@@ -1,0 +1,16 @@
+<section id="own" data-name="Ownership" data-bg="yellow">
+  <div class="in split flip">
+    <div class="stage" data-pose="own" data-say="Excuse me, I was using that."></div>
+    <div>
+      <h2 data-split>Gone means gone.</h2>
+      <p class="lead">Give a value away with <code>own</code> and you can’t use it again. Try it below: the second time, the program won’t compile.</p>
+      <p>Every value has one owner, and its memory is freed when that owner is done. You don’t free it by hand, and no garbage collector pauses your program to do it.</p>
+      <div class="table" id="handover" data-step="0">
+        <div class="seat"><code>main()</code></div><div class="seat"><code>serve()</code></div>
+        <div class="parcel">order</div>
+      </div>
+      <p class="row"><button class="btn dark" id="serve"><code>serve(own order)</code></button><button class="textbtn" id="reset" hidden>Start over</button></p>
+      <pre class="receipt" id="receipt" role="status" aria-live="polite"></pre>
+    </div>
+  </div>
+</section>

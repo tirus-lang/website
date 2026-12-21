@@ -1,0 +1,22 @@
+<section id="libs" data-name="Libraries" data-bg="pistachio">
+  <div class="in split">
+    <div>
+      <h2 data-split>C’s libraries. Tirus’s manners.</h2>
+      <p class="lead">Sound, graphics, compression, databases: there’s already a great C library for it. But C leaves the cleaning up to you. Forget, and your program eats more and more memory. Do it too early, and it crashes. If you’re lucky.</p>
+      <p>So Tirus slips a safe layer in between. Your code never touches C directly. You call normal functions, and the layer cleans up after C.</p>
+      <pre class="code" tabindex="0"><code><i>// C does the writing. You never see it.</i>
+<em>fn</em> save(path: str) -> i64 ! str:
+    <b>var</b> book = open_notebook(path)?
+    <b>mut</b> book.write(<q>"Hello from C"</q>)
+    <b>own</b> book.close()
+    <b>mut</b> book.write(<q>"One more thing"</q>)
+    ok(0)</code></pre>
+      <p class="out" aria-label="Compiler error">error[E0201]: Use of moved value 'book'</p>
+      <p class="brag">The file is already closed, so that last write is a bug. C would let it through. Tirus won’t even build it.</p>
+      <p>A bug inside the C library is still a bug. But the risky code stays in one small place, not all over your program.</p>
+    </div>
+    <div class="stage" data-pose="libs" data-say="Nobody warned me about the jam.">
+      <ol class="labels sides" aria-label="Where the safe layer goes, top to bottom"><li>Your code</li><li>Types checked</li><li>Ownership checked</li><li>Optimised</li><li>The safe layer</li><li>Machine code</li></ol>
+    </div>
+  </div>
+</section>

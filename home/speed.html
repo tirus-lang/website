@@ -1,0 +1,32 @@
+<section id="speed" data-name="Speed" data-bg="wine">
+  <div class="in split">
+    <div>
+      <h2 data-split>Fast with the seatbelt on.</h2>
+      <p class="lead">Right on C’s heels, with Rust in the mirror. And the safety checks stay on: if a number gets too big or you read past the end of a list, Tirus stops instead of carrying on with bad data.</p>
+      <div class="race" id="race"></div>
+      <p class="fine" id="speednote"></p>
+      <details class="how">
+        <summary>How we measured</summary>
+        <ul>
+          <li>13 tests: three takes on planets pulling on each other, multiplying big grids of numbers, counting chess moves, two kinds of searching connected data, two kinds of small databases, sorting, reading text, a tiny language interpreter, and handling errors in bulk.</li>
+          <li>An AMD Ryzen 7 260 laptop running Windows 11. One thread each, middle time of two runs.</li>
+          <li>C with Clang 23.1 (<code>-O3 -march=native</code>), Rust 1.100 (<code>opt-level=3</code>, <code>target-cpu=native</code>), Tirus with <code>--release -O3 --march native</code>.</li>
+          <li>Every test prints the same output in all three languages.</li>
+        </ul>
+      </details>
+      <p class="fine">We didn’t win every test. C and Rust were both faster at searching connected data, like finding who knows who in a social network.</p>
+    </div>
+    <div class="stage" data-pose="speed" data-say="No sugar. I’m in a hurry."></div>
+  </div>
+  <div class="in lab">
+    <h3>More cores. Same answer.</h3>
+    <p>Computers round decimal numbers after every addition. Split a long sum across more cores and the rounding happens in a different order, so the last digits change. That’s normal in C++, Rust and most other languages, unless you write extra code to prevent it.</p>
+    <p>Tirus always adds in the same order, so you get the same result down to the last of its 64 bits. Pick a number of cores and compare.</p>
+    <div class="cores" role="group" aria-label="Number of cores" id="cores"></div>
+    <div class="sums">
+      <div><span>Split evenly between cores</span><output id="naive"></output><small id="naiveNote"></small></div>
+      <div class="good"><span>Tirus <code>||> sum()</code></span><output id="tree"></output><small>All 64 bits match, every time.</small></div>
+    </div>
+    <p class="fine">This really adds up 200,000 numbers in your browser, splitting the work the way each method would. Same doesn’t mean exact: both answers are still rounded.</p>
+  </div>
+</section>

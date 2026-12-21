@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tirus-site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-c",
+        "import functools,http.server as h\nclass H(h.SimpleHTTPRequestHandler):\n    def end_headers(s):\n        s.send_header('Cache-Control','no-cache'); super().end_headers()\nh.ThreadingHTTPServer(('127.0.0.1',8123),functools.partial(H,directory='.')).serve_forever()"
+      ],
+      "port": 8123
+    }
+  ]
+}

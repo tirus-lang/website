@@ -1,0 +1,40 @@
+<section id="words" data-name="Four words" data-bg="cocoa">
+  <div class="in split">
+    <div>
+      <h2 data-split>Four words do the shouting.</h2>
+      <p class="lead">In a lot of languages, a function can change your data and the line that calls it looks perfectly innocent. In Tirus, these four words tell you. Pick one to find it in the code.</p>
+      <div class="words" role="group" aria-label="Highlight a word in the code">
+        <button data-w="var"><b>var</b>This value can change.</button>
+        <button data-w="mut"><b>mut</b>This function may edit your value.</button>
+        <button data-w="own"><b>own</b>You’re giving this value away.</button>
+        <button data-w="par"><b>par</b>This loop runs on many cores.</button>
+      </div>
+      <pre class="code" id="sample" tabindex="0"><code><em>struct</em> Order:
+    name: str
+    price: f64
+
+<em>fn</em> add_tip(<mark data-w="mut">mut</mark> order: Order):
+    order.price *= 1.2
+
+<em>fn</em> serve(<mark data-w="own">own</mark> order: Order):
+    println(<q>"{order.name}: {order.price}"</q>)
+
+<em>fn</em> main() -> i64:
+    <mark data-w="var">var</mark> order = Order(name: <q>"tiramisu"</q>, price: 5.0)
+    add_tip(<mark data-w="mut">mut</mark> order)
+    serve(<mark data-w="own">own</mark> order)
+
+    <mark data-w="var">var</mark> trays = [12, 8, 24]
+    <mark data-w="par">par</mark> <em>for</em> slices <em>in</em> <mark data-w="mut">mut</mark> trays:
+        slices = slices * 2
+    println(<q>"{trays ||> sum()} slices"</q>)
+    0</code></pre>
+      <p class="out" aria-label="Program output">tiramisu: 6.0<br>88 slices</p>
+    </div>
+    <div class="stage" data-pose="layers" data-say="Hey, don’t look! I’m shy.">
+      <ol class="labels" aria-label="What happens to your code, top to bottom">
+        <li>Your code</li><li>Types checked</li><li>Ownership checked</li><li>Optimised</li><li>Machine code</li>
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- Built from pages/roadmap.html by build.py. Edit the parts, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap | Tirus</title>
+<meta name="description" content="What Tirus can do at launch, what comes next, and what it will never have.">
+<meta name="robots" content="noindex"><!-- remove at launch -->
+<meta name="theme-color" content="#5a1230">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/misu.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/stack.css">
+<link rel="stylesheet" href="css/roadmap.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#launch">Skip to content</a>
+<canvas id="slice" aria-hidden="true"></canvas>
+<p id="say" aria-hidden="true"></p>
+
+<header class="nav">
+  <a class="brand" href="./#top"><img src="logo.svg" alt="" width="30" height="30">Tirus</a>
+  <nav aria-label="Main"><a href="./#numbers">Numbers</a><a href="./#words">Language</a><a href="./#speed">Speed</a><a href="./#proof">Proof</a><a href="docs.html">Docs</a></nav>
+  <a class="btn small" href="./#start">Get Tirus</a>
+</header>
+<nav class="rail" aria-label="Stages"></nav>
+
+<main>
+<section id="plan" class="hero plan" data-name="The plan" data-bg="yellow">
+  <h1 data-split>More layers coming.</h1>
+  <div class="in hero-copy">
+    <p class="lead">Here’s what you get at launch, what goes on top, and in what order. Pick a layer to jump to it.</p>
+    <ol class="stack" aria-label="The plan, first to last">
+      <li class="done"><a href="#launch"><b>The base</b><span>Ready at launch</span></a></li>
+      <li class="next"><a href="#together"><b>Threads and networking</b><span>Next</span></a></li>
+      <li><a href="#share"><b>Packages</b><span>After that</span></a></li>
+      <li><a href="#set"><b>Tirus 1.0</b><span>Then</span></a></li>
+    </ol>
+  </div>
+  <div class="stage" data-pose="plan" data-say="Good things take time. Ask any dessert."></div>
+</section>
+
+<section id="launch" data-name="The base" data-bg="pistachio">
+  <div class="in split">
+    <div>
+      <p class="when done">Ready at launch</p>
+      <h2 data-split>The base is solid.</h2>
+      <p class="lead">Enough to build real programs on day one. We know, because we built a chess engine, a language model and a small programming language with it.</p>
+      <ul class="bits">
+        <li><b>Native speed</b>Close to C, with the safety checks left on.</li>
+        <li><b>Many cores</b>One word spreads a loop across your processor.</li>
+        <li><b>C libraries</b>Use what’s already out there, with a safe layer around it.</li>
+        <li><b>Everyday tools</b>Files, folders, text, maths, and running other programs.</li>
+      </ul>
+      <p class="fine">For Windows and Linux. There’s no Mac version planned for now.</p>
+    </div>
+    <div class="stage" data-pose="ready" data-say="Ta-da! Try a bite. Of the language."></div>
+  </div>
+</section>
+
+<section id="together" data-name="Threads and networking" data-bg="wine">
+  <div class="in split">
+    <div>
+      <p class="when next">Next</p>
+      <h2 data-split>Do lots at once. Talk to the world.</h2>
+      <p class="lead">At launch, many cores can share one big loop. Next, your program can do different jobs at the same time, and talk to other computers while it’s at it.</p>
+      <ul class="bits">
+        <li><b>Background threads</b>Save a file while the rest of your program carries on. Every thread finishes before you move on, so none get lost.</li>
+        <li><b>Safe sharing</b>Pass data between threads. If two of them could change the same thing at once, it won’t compile.</li>
+        <li><b>Networking</b>Connect to another computer, or be the one they connect to.</li>
+        <li><b>Simple web servers</b>Answer web requests, with a thread for each visitor.</li>
+      </ul>
+      <p class="fine">Secure connections (HTTPS) aren’t part of this layer. Until they’re built in, you can use a C library for them.</p>
+    </div>
+    <div class="stage" data-pose="pals" data-say="This is Matcha. Ping!" data-reply="Pong!"><p class="caption">Misu and Matcha. They never drop a bean.</p></div>
+  </div>
+</section>
+
+<section id="share" data-name="Packages" data-bg="cream">
+  <div class="in split">
+    <div>
+      <p class="when">After that</p>
+      <h2 data-split>Someone already wrote that.</h2>
+      <p class="lead">Need to read a spreadsheet or draw a chart? The code for it probably exists already. A package is other people’s code, ready to drop into your program. Tirus will fetch it for you.</p>
+      <ul class="bits">
+        <li><b>Add one with one line</b>Name the package in your project file, and Tirus downloads it. It can come from Git, or from a folder on your computer.</li>
+        <li><b>Share your own</b>Put your code on Git, and anyone can use it the same way.</li>
+        <li><b>No surprise updates</b>Tirus remembers the exact version you used. Your project builds the same next year, and on your friend’s computer too.</li>
+      </ul>
+      <p class="fine">There won’t be a package website to browse at first. That can come later.</p>
+    </div>
+    <div class="stage" data-pose="shared" data-say="Ooh. Who made this one?"></div>
+  </div>
+</section>
+
+<section id="set" data-name="Tirus 1.0" data-bg="cocoa">
+  <div class="in split">
+    <div>
+      <p class="when">Then</p>
+      <h2 data-split>1.0. Fully set.</h2>
+      <p class="lead">Until now, a new version might ask you to change your code. From 1.0, we promise what stays the same, so you can build something and leave it alone.</p>
+      <ul class="bits">
+        <li><b>A clear promise</b>Written rules for what can change and what can’t.</li>
+        <li><b>A very long test</b>We throw a thousand strange programs at it, looking for anything that breaks.</li>
+        <li><b>Full docs</b>Every function explained.</li>
+      </ul>
+    </div>
+    <div class="stage" data-pose="robot" data-say="I’ve read the rules. Twice."></div>
+  </div>
+</section>
+
+<section id="someday" data-name="Maybe one day" data-bg="pink">
+  <div class="in split">
+    <div>
+      <p class="when">Maybe one day</p>
+      <h2 data-split>Extra toppings.</h2>
+      <p class="lead">Ideas we like, with no promises.</p>
+      <ul class="bits">
+        <li><b>Better editor support</b>Errors as you type, and jumping to where something is defined.</li>
+        <li><b>Rules for your values</b>Say a percentage can’t go over 100, and Tirus holds you to it.</li>
+        <li><b>Built-in HTTPS</b>So you don’t need a C library for it.</li>
+      </ul>
+    </div>
+    <div class="stage" data-pose="proof" data-say="I vote sprinkles."></div>
+  </div>
+  <div class="in never">
+    <h3>Never on the menu</h3>
+    <ul><li>A garbage collector</li><li>Lifetimes like <code>&amp;'a</code></li><li>Errors that jump out of nowhere</li><li>Numbers that quietly change type</li></ul>
+  </div>
+  <div class="in plan-foot">
+    <footer>
+      <p class="bigname" aria-hidden="true">Tirus</p>
+      <nav class="links" aria-label="Footer">
+        <div><b>Learn</b><a href="docs.html#start">Getting started</a><a href="docs.html#ownership">Ownership</a><a href="docs.html#cores">Many cores</a></div>
+        <div><b>Look it up</b><a href="docs.html#cli">Command line</a><a href="docs.html#errors">Error codes</a><a href="docs.html#std">Standard library</a></div>
+        <div><b>Project</b><a href="roadmap.html">Roadmap</a><span>GitHub, from launch day</span></div>
+      </nav>
+      <p>Preview of the launch site. The speed figures will be measured again before release.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script type="module" src="js/roadmap.js"></script>
+</body>
+</html>

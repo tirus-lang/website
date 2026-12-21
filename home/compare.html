@@ -1,0 +1,40 @@
+  <div class="in versus">
+    <div class="pitch">
+      <div data-lang="Python">
+        <h3>Love Python’s looks? Hate the wait?</h3>
+        <p>Python is a joy to read, right up until a big loop puts it to sleep. Tirus keeps the tidy look, and its loops stay wide awake.</p>
+        <p class="fine">We gave Python a head start with NumPy. Plain Python was too embarrassing to even compare.</p>
+      </div>
+      <div data-lang="C">
+        <h3>C is fast at everything. Including crashing.</h3>
+        <p>Step past the end of a list and C might crash. Or worse, it carries on and hands you a wrong answer. Tirus stops and tells you, and it still keeps up.</p>
+      </div>
+      <div data-lang="Rust">
+        <h3>Rust keeps you safe.<br>And busy.</h3>
+        <p>Rust catches nasty memory bugs before your program even runs. In return, you get semicolons, lifetimes like <code>&amp;'a</code>, and a lot to learn. Tirus catches them too, and keeps the code tidy.</p>
+      </div>
+      <div data-lang="Tirus" class="on">
+        <h3>Easy to read. Hard to outrun.</h3>
+        <p>Tidy like Python, quick like C, careful like Rust. Press the others to see what you’re not missing.</p>
+        <p class="fine">How can it win here? A <code>slab</code> keeps every x together, every y together, and so on, so your processor can grab several at once without sorting them out first. In C or Rust, you’d rearrange the code yourself.</p>
+      </div>
+    </div>
+    <div class="langs" role="group" aria-label="Show the program in"><button>Python</button><button>C</button><button>Rust</button><button>Tirus</button></div>
+    <div class="codebox">
+      <pre class="code" id="versus" tabindex="0"><code></code></pre>
+      <button class="grab" id="break" type="button" aria-pressed="false">Break it</button>
+    </div>
+    <div class="times" id="times"></div>
+    <p class="fine">Speed compared with Python. Same program, same answer: 10,000 butterflies flying by the equations behind the “butterfly effect”, 50,000 steps. The bars show how far each one gets by the time Tirus is done. Timed as whole runs on an AMD Ryzen 7 260, including the time Python takes to start and load NumPy. <button class="textbtn" id="again">Race again</button></p>
+    <details class="how">
+      <summary>How we measured</summary>
+      <ul>
+        <li>An AMD Ryzen 7 260 laptop running Windows 11. Each program uses one thread.</li>
+        <li>Python 3.12 with NumPy 2.5, C with Clang 23.1 (<code>-O3</code>), Rust 1.100 (<code>opt-level=3</code>), Tirus with <code>--release -O3</code>. No settings for this exact processor, in any of them.</li>
+        <li>Each run is timed from start to finish. The programs took turns, 12 to 14 runs each, in two rounds. We took the middle time of each round and averaged the two rounds.</li>
+        <li>All four print the same answer: <code>-0.8678943847150984</code>.</li>
+        <li>We tried 1,000 to 10 million butterflies. NumPy came closest at 10,000, so that’s the size we use.</li>
+      </ul>
+    </details>
+    <p class="trust">You can trust what comes out, too. If a whole number gets too big to store, the program stops and tells you instead of giving you a wrong answer.</p>
+  </div>

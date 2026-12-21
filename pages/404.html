@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Tirus</title>
+<!-- PRE-LAUNCH: links here are relative, so they work for a missing page at the top level only.
+     Once the web address is known, make them start with "/" (or the site's folder). -->
+{{ shared/head.html }}
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/misu.css">
+<link rel="stylesheet" href="css/hero.css">
+<script>document.documentElement.classList.add('js')</script>
+{{ shared/three.html }}
+</head>
+<body>
+<a class="skip" href="#lost">Skip to content</a>
+<canvas id="slice" aria-hidden="true"></canvas>
+<p id="say" aria-hidden="true"></p>
+
+{{ shared/header.html }}
+
+<main>
+{{ lost/eaten.html }}
+</main>
+<script type="module" src="js/lost.js"></script>
+</body>
+</html>

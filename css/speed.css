@@ -1,0 +1,87 @@
+/* Speed bars and the cores demo */
+.race { display: grid; gap: 14px; margin: 36px 0 20px }
+.lane {
+  display: grid;
+  grid-template-columns: 5.2em 1fr;
+  align-items: center;
+  font-weight: 700;
+  gap: 12px;
+}
+.lane i {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 0;
+  height: 56px;
+  border-radius: 0 28px 28px 0;
+  background: #a85a2a;
+  font: 400 1.6rem var(--fat);
+  padding-right: 18px;
+  overflow: hidden;
+  transition: width 1.5s cubic-bezier(.2,.9,.3,1);
+}
+.lane.us { color: var(--yellow) }
+.lane.us i { background: var(--yellow); color: var(--cocoa) }
+.lab {
+  max-width: 1500px;
+  margin: 90px auto 0;
+  background: var(--cream);
+  color: var(--cocoa);
+  border-radius: 36px;
+  padding: clamp(24px,4vw,56px);
+}
+.lab h3 { margin-bottom: 14px; font-size: clamp(2rem,4.4vw,4rem) }
+.cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+.cores button {
+  font: 400 1.4rem var(--fat);
+  min-width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  border: 0;
+  background: #f0dcb2;
+  color: inherit;
+  cursor: pointer;
+  transition: scale .4s var(--spring),background .2s;
+}
+.cores button:hover { scale: 1.08 }
+.cores [aria-pressed=true] { background: var(--wine); color: var(--cream) }
+.sums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.sums>div { background: #ffd3d3; border-radius: 22px; padding: 20px 24px }
+.sums .good { background: var(--pistachio) }
+.sums span { font-weight: 700 }
+.sums output {
+  display: block;
+  font-size: clamp(1rem,2.2vw,1.9rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+}
+.sums output u {
+  text-decoration: none;
+  background: #c4202f;
+  color: #fff;
+  border-radius: 5px;
+  display: inline-block;
+  animation: jit .12s 5;
+}
+@keyframes jit {
+  50% { transform: translate(2px,-3px) }
+}
+
+@media (max-width:900px) {
+  .sums { grid-template-columns: minmax(0,1fr) }
+}
+
+@media (max-width:520px) {
+  .lane { grid-template-columns: 4.4em 1fr }
+}

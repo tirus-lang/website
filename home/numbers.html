@@ -1,0 +1,34 @@
+<section id="numbers" data-name="Numbers" data-bg="pistachio">
+  <div class="in split">
+    <div>
+      <h2 data-split>Go on, write the loop.</h2>
+      <p class="lead">You know how this goes. Your Python works, but it takes all night. So you twist it into NumPy until you can’t read it, or rewrite it in C and spend the weekend hunting a crash. In Tirus, the obvious loop is already the fast one.</p>
+      <pre class="code" tabindex="0"><code><em>import</em> std.math.{sqrt}
+
+<i>// Earth around the Sun, in Earth distances and years</i>
+<em>fn</em> main() -> i64:
+    <b>var</b> x = 1.0
+    <b>var</b> y = 0.0
+    <b>var</b> vx = 0.0
+    <b>var</b> vy = 6.283185307179586
+    dt = 0.00001
+
+    <em>for</em> _ <em>in</em> 0..100000:
+        r = sqrt(x * x + y * y)
+        pull = 39.47841760435743 / (r * r * r)
+        vx -= pull * x * dt
+        vy -= pull * y * dt
+        x += vx * dt
+        y += vy * dt
+
+    println(<q>"One year later: x = {x}, y = {y}"</q>)
+    0</code></pre>
+      <p class="out" aria-label="Program output">One year later: x = 1.0000000000003793, y = -1.7569954724377186e-08</p>
+      <p class="brag">In this simple model, that’s a 940-million-kilometre lap ending less than 3 km from where it started.</p>
+    </div>
+    <div class="stage" data-pose="orbit" data-say="Are you calling me heavy?"><p class="caption">The beans are really orbiting Misu. Your browser is working out the gravity as you watch.</p></div>
+  </div>
+{{ home/compare.html }}
+  <h3 class="in throw">Things to throw at it</h3>
+  <div class="marquee"></div>
+</section>

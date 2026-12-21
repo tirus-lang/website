@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap | Tirus</title>
+<meta name="description" content="What Tirus can do at launch, what comes next, and what it will never have.">
+{{ shared/head.html }}
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/misu.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/stack.css">
+<link rel="stylesheet" href="css/roadmap.css">
+<script>document.documentElement.classList.add('js')</script>
+{{ shared/three.html }}
+</head>
+<body>
+<a class="skip" href="#launch">Skip to content</a>
+<canvas id="slice" aria-hidden="true"></canvas>
+<p id="say" aria-hidden="true"></p>
+
+{{ shared/header.html }}
+<nav class="rail" aria-label="Stages"></nav>
+
+<main>
+{{ roadmap/overview.html }}
+
+{{ roadmap/launch.html }}
+
+{{ roadmap/together.html }}
+
+{{ roadmap/share.html }}
+
+{{ roadmap/set.html }}
+
+{{ roadmap/someday.html }}
+</main>
+<script type="module" src="js/roadmap.js"></script>
+</body>
+</html>

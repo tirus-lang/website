@@ -1,0 +1,53 @@
+/* First screen and the letters that squash */
+.hero {
+  min-height: 100svh;
+  padding: 96px max(5vw,20px,50% - 750px) 40px;
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  grid-template-rows: auto auto;
+  column-gap: 4vw;
+  align-content: center;
+}
+.hero h1 {
+  position: relative;
+  z-index: 0;
+  font-size: min(13.4vw,27svh,13.6rem);
+  line-height: .86;
+  letter-spacing: -.035em;
+  margin: 0 0 .3em -.03em;
+  text-wrap: initial;
+}
+.hero.lost h1 { font-size: min(7vw,17svh,8rem) } /* 404 page: longer words */
+.hero-copy { max-width: 33em }
+.hero-copy p { text-wrap: pretty }
+.hero-copy .row { margin: 26px 0 0 }
+.hero .stage {
+  grid-area: 1/2/3/3;
+  min-height: min(66svh,44vw);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.hero .stage::before {
+  content: "";
+  width: min(40vw,64svh,620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+.hero .btn { background: var(--yellow); color: var(--wine) }
+.hero .btn.ghost { background: none; color: var(--cream); box-shadow: inset 0 0 0 3px var(--cream) }
+
+@media (max-width:640px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-bottom: 70px;
+  }
+  .hero h1 { font-size: 25vw; margin-bottom: 0 }
+  .hero.lost h1 { font-size: 16.5vw }
+  .hero .stage { order: 1; min-height: 0; height: 36svh }
+  .hero .stage::before { width: min(78vw,36svh) }
+  .hero-copy { order: 2; max-width: none }
+}

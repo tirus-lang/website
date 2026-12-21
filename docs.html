@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Built from pages/docs.html by build.py. Edit the parts, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirus docs</title>
+<meta name="description" content="Learn Tirus: first steps, ownership, errors, running on many cores and the command line.">
+<meta name="robots" content="noindex"><!-- remove at launch -->
+<meta name="theme-color" content="#5a1230">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/buttons.css">
+<link rel="stylesheet" href="css/code.css">
+<link rel="stylesheet" href="css/docs.css">
+</head>
+<body class="docs">
+<a class="skip" href="#page" id="skip">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="./#top"><img src="logo.svg" alt="" width="30" height="30">Tirus</a>
+  <nav aria-label="Main"><a href="./#numbers">Numbers</a><a href="./#words">Language</a><a href="./#speed">Speed</a><a href="./#proof">Proof</a><a href="docs.html" aria-current="page">Docs</a></nav>
+  <a class="btn small" href="./#start">Get Tirus</a>
+</header>
+<div class="shelf">
+  <aside>
+    <button class="btn small menu" id="menu" aria-expanded="false" aria-controls="toc">All pages</button>
+    <div id="toc">
+      <input id="find" type="search" placeholder="Find a page" aria-keyshortcuts="/" aria-label="Find a page" autocomplete="off">
+      <nav id="list" aria-label="Docs pages"></nav>
+      <p class="fine" id="none" hidden>Nothing by that name.</p>
+    </div>
+  </aside>
+  <main id="page" tabindex="-1"><noscript><p>The docs need JavaScript to show their pages.</p></noscript></main>
+</div>
+<script type="module" src="js/docs.js"></script>
+</body>
+</html>
