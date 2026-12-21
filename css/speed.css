@@ -1,5 +1,19 @@
 /* Speed bars and the cores demo */
-.race { display: grid; gap: 14px; margin: 36px 0 20px }
+.threads { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 0 }
+.threads button {
+  font: 700 1rem var(--sans);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(255 243 214/.12);
+  color: inherit;
+  cursor: pointer;
+  transition: scale .4s var(--spring), background .2s;
+}
+.threads button:hover { scale: 1.05 }
+.threads [aria-pressed=true] { background: var(--yellow); color: var(--wine) }
+.race { display: grid; gap: 14px; margin: 22px 0 20px }
 .lane {
   display: grid;
   grid-template-columns: 5.2em 1fr;

@@ -5,9 +5,9 @@
       <h2 data-split>Do lots at once. Talk to the world.</h2>
       <p class="lead">At launch, many cores can share one big loop. Next, your program can do different jobs at the same time, and talk to other computers while it’s at it.</p>
       <ul class="bits">
-        <li><b>Background threads</b>Save a file while the rest of your program carries on. Every thread finishes before you move on, so none get lost.</li>
-        <li><b>Safe sharing</b>Pass data between threads. If two of them could change the same thing at once, it won’t compile.</li>
-        <li><b>Networking</b>Connect to another computer, or be the one they connect to.</li>
+        <li><b>Background threads</b>Save a file while the rest of your program carries on. Threads are scoped: each one finishes before its block ends, so none are left running.</li>
+        <li><b>Safe sharing</b>Pass data between threads. A possible data race is a compile error.</li>
+        <li><b>Networking</b>TCP clients and servers.</li>
         <li><b>Simple web servers</b>Answer web requests, with a thread for each visitor.</li>
       </ul>
       <p class="fine">Secure connections (HTTPS) aren’t part of this layer. Until they’re built in, you can use a C library for them.</p>

@@ -58,7 +58,7 @@
       <p class="lead">Enough to build real programs on day one. We know, because we built a chess engine, a language model and a small programming language with it.</p>
       <ul class="bits">
         <li><b>Native speed</b>Close to C, with the safety checks left on.</li>
-        <li><b>Many cores</b>One word spreads a loop across your processor.</li>
+        <li><b>Many cores</b>One word spreads a loop across all your cores.</li>
         <li><b>C libraries</b>Use what’s already out there, with a safe layer around it.</li>
         <li><b>Everyday tools</b>Files, folders, text, maths, and running other programs.</li>
       </ul>
@@ -75,9 +75,9 @@
       <h2 data-split>Do lots at once. Talk to the world.</h2>
       <p class="lead">At launch, many cores can share one big loop. Next, your program can do different jobs at the same time, and talk to other computers while it’s at it.</p>
       <ul class="bits">
-        <li><b>Background threads</b>Save a file while the rest of your program carries on. Every thread finishes before you move on, so none get lost.</li>
-        <li><b>Safe sharing</b>Pass data between threads. If two of them could change the same thing at once, it won’t compile.</li>
-        <li><b>Networking</b>Connect to another computer, or be the one they connect to.</li>
+        <li><b>Background threads</b>Save a file while the rest of your program carries on. Threads are scoped: each one finishes before its block ends, so none are left running.</li>
+        <li><b>Safe sharing</b>Pass data between threads. A possible data race is a compile error.</li>
+        <li><b>Networking</b>TCP clients and servers.</li>
         <li><b>Simple web servers</b>Answer web requests, with a thread for each visitor.</li>
       </ul>
       <p class="fine">Secure connections (HTTPS) aren’t part of this layer. Until they’re built in, you can use a C library for them.</p>
@@ -91,11 +91,11 @@
     <div>
       <p class="when">After that</p>
       <h2 data-split>Someone already wrote that.</h2>
-      <p class="lead">Need to read a spreadsheet or draw a chart? The code for it probably exists already. A package is other people’s code, ready to drop into your program. Tirus will fetch it for you.</p>
+      <p class="lead">Need to read a spreadsheet or draw a chart? There’s probably a package for it already, and Tirus will fetch it for you.</p>
       <ul class="bits">
         <li><b>Add one with one line</b>Name the package in your project file, and Tirus downloads it. It can come from Git, or from a folder on your computer.</li>
         <li><b>Share your own</b>Put your code on Git, and anyone can use it the same way.</li>
-        <li><b>No surprise updates</b>Tirus remembers the exact version you used. Your project builds the same next year, and on your friend’s computer too.</li>
+        <li><b>No surprise updates</b>A lock file pins the exact version you used. Your project builds the same next year, and on your friend’s computer too.</li>
       </ul>
       <p class="fine">There won’t be a package website to browse at first. That can come later.</p>
     </div>
@@ -110,8 +110,8 @@
       <h2 data-split>1.0. Fully set.</h2>
       <p class="lead">Until now, a new version might ask you to change your code. From 1.0, we promise what stays the same, so you can build something and leave it alone.</p>
       <ul class="bits">
-        <li><b>A clear promise</b>Written rules for what can change and what can’t.</li>
-        <li><b>A very long test</b>We throw a thousand strange programs at it, looking for anything that breaks.</li>
+        <li><b>A stability promise</b>Written rules for what can change and what can’t.</li>
+        <li><b>A long fuzzing run</b>Thousands of generated programs, looking for crashes and wrong output.</li>
         <li><b>Full docs</b>Every function explained.</li>
       </ul>
     </div>
@@ -126,7 +126,7 @@
       <h2 data-split>Extra toppings.</h2>
       <p class="lead">Ideas we like, with no promises.</p>
       <ul class="bits">
-        <li><b>Better editor support</b>Errors as you type, and jumping to where something is defined.</li>
+        <li><b>A language server</b>Errors as you type and go-to-definition, in any editor that supports LSP.</li>
         <li><b>Rules for your values</b>Say a percentage can’t go over 100, and Tirus holds you to it.</li>
         <li><b>Built-in HTTPS</b>So you don’t need a C library for it.</li>
       </ul>
@@ -135,7 +135,7 @@
   </div>
   <div class="in never">
     <h3>Never on the menu</h3>
-    <ul><li>A garbage collector</li><li>Lifetimes like <code>&amp;'a</code></li><li>Errors that jump out of nowhere</li><li>Numbers that quietly change type</li></ul>
+    <ul><li>A garbage collector</li><li>Lifetimes like <code>&amp;'a</code></li><li>Exceptions</li><li>Implicit number conversions</li></ul>
   </div>
   <div class="in plan-foot">
     <footer>

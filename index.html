@@ -61,7 +61,7 @@
       <p class="lead">You know how this goes. Your Python works, but it takes all night. So you twist it into NumPy until you can’t read it, or rewrite it in C and spend the weekend hunting a crash. In Tirus, the obvious loop is already the fast one.</p>
       <pre class="code" tabindex="0"><code><em>import</em> std.math.{sqrt}
 
-<i>// Earth around the Sun, in Earth distances and years</i>
+<i>// Earth around the Sun, in AU and years</i>
 <em>fn</em> main() -> i64:
     <b>var</b> x = 1.0
     <b>var</b> y = 0.0
@@ -93,7 +93,7 @@
       </div>
       <div data-lang="C">
         <h3>C is fast at everything. Including crashing.</h3>
-        <p>Step past the end of a list and C might crash. Or worse, it carries on and hands you a wrong answer. Tirus stops and tells you, and it still keeps up.</p>
+        <p>Read past the end of an array and C might crash. Or worse, it carries on and hands you a wrong answer. Tirus checks the bounds and stops with an error, and it still keeps up.</p>
       </div>
       <div data-lang="Rust">
         <h3>Rust keeps you safe.<br>And busy.</h3>
@@ -102,7 +102,7 @@
       <div data-lang="Tirus" class="on">
         <h3>Easy to read. Hard to outrun.</h3>
         <p>Tidy like Python, quick like C, careful like Rust. Press the others to see what you’re not missing.</p>
-        <p class="fine">How can it win here? A <code>slab</code> keeps every x together, every y together, and so on, so your processor can grab several at once without sorting them out first. In C or Rust, you’d rearrange the code yourself.</p>
+        <p class="fine">How can it win here? A <code>slab</code> stores each field in its own array (struct of arrays), so the compiler can load several butterflies into one SIMD register. In C or Rust, you’d change the data layout yourself.</p>
       </div>
     </div>
     <div class="langs" role="group" aria-label="Show the program in"><button>Python</button><button>C</button><button>Rust</button><button>Tirus</button></div>
@@ -111,18 +111,18 @@
       <button class="grab" id="break" type="button" aria-pressed="false">Break it</button>
     </div>
     <div class="times" id="times"></div>
-    <p class="fine">Speed compared with Python. Same program, same answer: 10,000 butterflies flying by the equations behind the “butterfly effect”, 50,000 steps. The bars show how far each one gets by the time Tirus is done. Timed as whole runs on an AMD Ryzen 7 260, including the time Python takes to start and load NumPy. <button class="textbtn" id="again">Race again</button></p>
+    <p class="fine">Same program in all four, same answer: 10,000 butterflies flying by the equations behind the “butterfly effect”, 50,000 steps. The numbers say how many times faster than Python each one runs. The bars show how far each gets by the time Tirus is done. <button class="textbtn" id="again">Race again</button></p>
     <details class="how">
       <summary>How we measured</summary>
       <ul>
         <li>An AMD Ryzen 7 260 laptop running Windows 11. Each program uses one thread.</li>
-        <li>Python 3.12 with NumPy 2.5, C with Clang 23.1 (<code>-O3</code>), Rust 1.100 (<code>opt-level=3</code>), Tirus with <code>--release -O3</code>. No settings for this exact processor, in any of them.</li>
-        <li>Each run is timed from start to finish. The programs took turns, 12 to 14 runs each, in two rounds. We took the middle time of each round and averaged the two rounds.</li>
+        <li>Python 3.12 with NumPy 2.5, C with Clang 23.1 (<code>-O3</code>), Rust 1.100 (<code>opt-level=3</code>), Tirus with <code>--release -O3</code>. No tuning for this specific CPU in any of them (no <code>-march=native</code> or <code>target-cpu</code>).</li>
+        <li>Each run is timed from start to finish. The programs took turns, 12 to 14 runs each, in two rounds. We took the median time of each round and averaged the two rounds.</li>
         <li>All four print the same answer: <code>-0.8678943847150984</code>.</li>
         <li>We tried 1,000 to 10 million butterflies. NumPy came closest at 10,000, so that’s the size we use.</li>
       </ul>
     </details>
-    <p class="trust">You can trust what comes out, too. If a whole number gets too big to store, the program stops and tells you instead of giving you a wrong answer.</p>
+    <p class="trust">You can trust what comes out, too. If an integer overflows, the program stops with an error instead of wrapping around to a wrong answer.</p>
   </div>
   <h3 class="in throw">Things to throw at it</h3>
   <div class="marquee"></div>
@@ -190,26 +190,27 @@
   <div class="in split">
     <div>
       <h2 data-split>Fast with the seatbelt on.</h2>
-      <p class="lead">Right on C’s heels, with Rust in the mirror. And the safety checks stay on: if a number gets too big or you read past the end of a list, Tirus stops instead of carrying on with bad data.</p>
+      <p class="lead">Right on C’s heels, with Rust in the mirror. And the safety checks stay on: on integer overflow or an out-of-bounds index, Tirus stops instead of carrying on with bad data.</p>
+      <div class="threads" role="group" aria-label="Show"><button data-mode="single"></button><button data-mode="multi"></button></div>
       <div class="race" id="race"></div>
       <p class="fine" id="speednote"></p>
       <details class="how">
         <summary>How we measured</summary>
         <ul>
-          <li>13 tests: three takes on planets pulling on each other, multiplying big grids of numbers, counting chess moves, two kinds of searching connected data, two kinds of small databases, sorting, reading text, a tiny language interpreter, and handling errors in bulk.</li>
-          <li>An AMD Ryzen 7 260 laptop running Windows 11. One thread each, middle time of two runs.</li>
+          <li>13 tests: an n-body gravity simulation of 8,000 bodies, written three ways (plain loops, loops in blocks of 8, and those blocks unrolled), matrix multiplication, counting every legal chess position a few moves deep, two graph searches, two in-memory databases, sorting, text parsing, an interpreter, and bulk error handling.</li>
+          <li>An AMD Ryzen 7 260 laptop running Windows 11, median time of two runs. Single-threaded means one thread each. Multithreaded means 16 threads each, for all three languages; one of the graph searches has no multithreaded version, so that view has 12 tests.</li>
           <li>C with Clang 23.1 (<code>-O3 -march=native</code>), Rust 1.100 (<code>opt-level=3</code>, <code>target-cpu=native</code>), Tirus with <code>--release -O3 --march native</code>.</li>
           <li>Every test prints the same output in all three languages.</li>
         </ul>
       </details>
-      <p class="fine">We didn’t win every test. C and Rust were both faster at searching connected data, like finding who knows who in a social network.</p>
+      <p class="fine">We didn’t win every test. C and Rust were both faster at graph search, like finding who knows who in a social network.</p>
     </div>
     <div class="stage" data-pose="speed" data-say="No sugar. I’m in a hurry."></div>
   </div>
   <div class="in lab">
     <h3>More cores. Same answer.</h3>
-    <p>Computers round decimal numbers after every addition. Split a long sum across more cores and the rounding happens in a different order, so the last digits change. That’s normal in C++, Rust and most other languages, unless you write extra code to prevent it.</p>
-    <p>Tirus always adds in the same order, so you get the same result down to the last of its 64 bits. Pick a number of cores and compare.</p>
+    <p>Floating-point addition rounds after every step, so the order matters. Split a long sum across more cores and the order changes, so the last digits change. That’s normal in C++, Rust and most other languages, unless you write extra code to prevent it.</p>
+    <p>Tirus always adds in the same order, so you get the same result, bit for bit. Pick a number of cores and compare.</p>
     <div class="cores" role="group" aria-label="Number of cores" id="cores"></div>
     <div class="sums">
       <div><span>Split evenly between cores</span><output id="naive"></output><small id="naiveNote"></small></div>
@@ -225,7 +226,7 @@
     <div>
       <h2 data-split>Let AI cook. Tirus tastes it first.</h2>
       <p class="lead">AI writes code fast, and sometimes it’s quietly wrong. Tirus catches a whole class of those mistakes before the program ever runs, like changing your data without saying so.</p>
-      <p>The error can go straight back to the AI in a form it reads easily, so it can fix its own mess. What reaches you is shorter to check, because the risky lines are marked.</p>
+      <p>The error can go straight back to the AI as JSON, so it can fix its own mess. What reaches you is shorter to check, because the risky lines are marked.</p>
       <ol class="tickets">
         <li><b>AI writes</b><code>chill(temps)</code></li>
         <li class="bad"><b>Compiler says no</b><code>{"code": "E0203", "message": "Missing 'mut' modifier at call site for 'mut' parameter"}</code></li>
@@ -299,7 +300,7 @@
     println(<q>"Pick me up."</q>)
     0</code></pre>
       <div class="cmd"><code id="cmd">tirusc run hello.tirus</code><button id="copy">Copy</button></div>
-      <p class="after">That compiles it and runs it. Want a file to share? Use <code>tirusc build</code>.</p>
+      <p class="after">That compiles it and runs it. Want a standalone binary? Use <code>tirusc build</code>.</p>
       <p class="row"><span class="btn off">Windows x64</span><span class="btn off">Linux x64</span></p>
       <p class="fine">Downloads open on launch day.</p>
     </div>

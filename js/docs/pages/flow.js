@@ -7,7 +7,7 @@ export default {
   body: `
     <p>${code("if")} gives back a value, so you can use it as the last line of a function:</p>${sample("flow")}
     <h2>Errors are just values</h2>
-    <p>${code("i64 ! str")} means “a whole number, or an error message”. Nothing is thrown, so you can see from the first line that a function might fail.</p>${sample("errors")}
+    <p>${code("i64 ! str")} means “an integer, or an error message”. Nothing is thrown, so you can see from the first line that a function might fail.</p>${sample("errors")}
     ${table([
       [code("ok(value)"), "It worked."],
       [code('err("why")'), "It didn’t, and here’s why."],
