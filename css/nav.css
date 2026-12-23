@@ -32,6 +32,7 @@
   font: 400 1.45rem var(--fat);
   text-decoration: none;
 }
+.nav .btn { white-space: nowrap }
 .nav nav { display: flex; gap: 4px }
 .nav nav a {
   text-decoration: none;
@@ -73,4 +74,12 @@
   .nav nav { margin-left: auto }
   .nav nav a[href*="#"] { display: none } /* only Docs fits on a phone */
   .nav { width: calc(100vw - 24px); justify-content: space-between }
+}
+
+@media (max-width:360px) {
+  .nav { gap: 6px; padding-left: 12px }
+  .nav nav a { padding: 9px 8px }
+  .nav .btn { padding: 0 14px; font-size: .95rem }
+  .brand { gap: 6px; font-size: 1.3rem }
+  .brand img { flex: none }
 }

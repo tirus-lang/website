@@ -8,7 +8,7 @@
   pointer-events: none;
 }
 .poke.poke {
-  grid-area: 2/2;
+  grid-column: 2;
   align-self: end;
   justify-self: end;
   margin: 0;

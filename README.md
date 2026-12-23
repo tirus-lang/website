@@ -63,7 +63,7 @@ Search the files for `PRE-LAUNCH` to find the exact places.
 - [ ] Measure all speeds again with the release build.
 - [ ] Check that the Tirus program on the homepage compiles. It needs struct fields on one line, planned for Tirus 0.6.
 - [ ] Update the samples to the 0.6 syntax and sync the docs.
-- [ ] Give "Get Tirus" a real download.
+- [ ] Give the site a real download, and change the "Coming soon" labels in `home/hero.html`, `shared/header.html` and `home/start.html` back to "Get Tirus".
 - [ ] Remove the `noindex` line in `shared/head.html`, which keeps the site out of search engines, and the "Preview" line in the footer.
 - [ ] If the web address changes, check the `<base>` line in `pages/404.html`.
 - [ ] Choose a license.

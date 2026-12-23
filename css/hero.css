@@ -17,12 +17,27 @@
   margin: 0 0 .3em -.03em;
   text-wrap: initial;
 }
+.hero:has(.soon) { grid-template-rows: auto auto auto }
+.poke { grid-row: 2 }
+.hero:has(.soon) .poke { grid-row: 3 }
+.soon {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  align-self: start;
+  margin: 0 0 22px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: var(--yellow);
+  color: var(--wine);
+  font: 700 1rem var(--sans);
+}
 .hero.lost h1 { font-size: min(7vw,17svh,8rem) } /* 404 page: longer words */
 .hero-copy { max-width: 33em }
 .hero-copy p { text-wrap: pretty }
 .hero-copy .row { margin: 26px 0 0 }
 .hero .stage {
-  grid-area: 1/2/3/3;
+  grid-area: 1/2/-1/3;
   min-height: min(66svh,44vw);
   position: relative;
   display: grid;
