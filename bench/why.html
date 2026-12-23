@@ -8,6 +8,6 @@
       <li><b>No aliasing guesswork</b>Ownership means two names can’t change the same data at once. The compiler knows it, so it can tell LLVM which pointers never overlap. In C you’d need <code>restrict</code>, and you’d have to be right.</li>
       <li><b>A lean runtime</b>Small allocation headers, no garbage collector, and memory freed the moment its owner is done.</li>
     </ul>
-    <p class="fine">Where it’s slower: graph search and the hash-map database still trail C. Graph code indexes through other arrays, so more bounds checks survive, and Tirus’s maps keep insertion order, which costs a little extra work on every lookup.</p>
+    <p class="fine">Where it’s slower: chess move counting, shortest paths and the hash-map database still trail C. The chess test calls many tiny functions. The C and Rust programs mark them to be inlined, and Tirus has no way to do that yet.</p>
   </div>
 </section>

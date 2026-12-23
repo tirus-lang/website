@@ -21,7 +21,7 @@ function show() {
     : `<li class="${speed > 1.05 ? "win" : speed >= .95 ? "level" : ""}"><div class="name"><b>${t.name}</b><span>${t.what}</span></div>
         <div class="track"><i data-w="${at(speed)}"></i><s style="left:${at(1)}"></s></div>
         <strong>${speed.toFixed(2)}×</strong>
-        <small>Tirus ${ms(tirus)} ms, ${NAME[vs]} ${ms(other)} ms${t.note && threads === "one" && vs === "c" ? `. ${t.note}` : ""}</small></li>`).join("");
+        <small>Tirus ${ms(tirus)} ms, ${NAME[vs]} ${ms(other)} ms${t.note?.[vs] ? `. ${t.note[vs]}` : ""}</small></li>`).join("");
   if (shown) grow();
 
   const speeds = rows.filter(r => r.speed !== null).map(r => r.speed);

@@ -5,7 +5,7 @@
       <li>An AMD Ryzen 7 260 laptop (8 cores, 16 threads) running Windows 11.</li>
       <li>C with Clang 23.1 (<code>-O3 -march=native</code>), Rust 1.100 (<code>opt-level=3</code>, <code>target-cpu=native</code>), Tirus with <code>--release -O3 --march native</code>. All three use LLVM, so the comparison is about the code each language produces, not about the backend.</li>
       <li>No fast-math in any language, and Tirus keeps its overflow and bounds checks on.</li>
-      <li>Each test times only the work itself, not start-up or creating the input. Times are the median of two runs.</li>
+      <li>Each test times only the work itself, not start-up or creating the input. Times are the fastest of five runs each (two or three for the longest tests, ten where times varied).</li>
       <li>Every test prints the same output in all three languages, checked bit for bit.</li>
       <li>The averages are geometric means, the usual way to average speed ratios.</li>
     </ul>
