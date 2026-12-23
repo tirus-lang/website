@@ -21,8 +21,8 @@
   </div>
   <div class="in lab">
     <h3>More cores. Same answer.</h3>
-    <p>Floating-point addition rounds after every step, so the order matters. Split a long sum across more cores and the order changes, so the last digits change. That’s normal in C++, Rust and most other languages, unless you write extra code to prevent it.</p>
-    <p>Tirus always adds in the same order, so you get the same result, bit for bit. Pick a number of cores and compare.</p>
+    <p>Floating-point addition rounds at every step, so splitting a sum across more threads can change its last few digits. Usually nobody notices. But in a long simulation, where tiny differences grow, or when a result has to be reproduced exactly, it matters.</p>
+    <p>Tirus always adds in the same order, so the answer matches bit for bit, whatever the thread count. Pick a number of cores and compare.</p>
     <div class="cores" role="group" aria-label="Number of cores" id="cores"></div>
     <div class="sums">
       <div><span>Split evenly between cores</span><output id="naive"></output><code class="bits" id="naiveBits"></code><small id="naiveNote"></small></div>

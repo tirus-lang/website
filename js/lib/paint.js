@@ -1,6 +1,6 @@
 // Colours a piece of code
 const KEYS = {
-  Tirus: "fn struct enum match if elif else for in while return import",
+  Tirus: "fn struct enum const type wrap spec conform import pub extern unsafe slab arena defer do if elif else match for in while break continue return and or not as true false none",
   Python: "def for in if elif else return import as",
   C: "include typedef struct void int double static for return",
   Rust: "fn struct let mut for in if else return vec println",

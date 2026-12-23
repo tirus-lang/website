@@ -52,37 +52,79 @@ aside {
   margin-left: 8px;
   opacity: .82;
 }
-#page { outline: none }
+#page { outline: none; isolation: isolate }
 #page h1 {
   font-size: clamp(2.6rem,5.4vw,4.6rem);
-  line-height: .96;
+  line-height: 1.08;
   letter-spacing: -.02em;
   color: var(--wine);
   margin-bottom: .35em;
 }
 #page h2 {
-  font-size: clamp(1.5rem,2.4vw,2rem);
-  line-height: 1.1;
+  font-size: clamp(1.55rem,2.6vw,2.1rem);
+  line-height: 1.12;
   letter-spacing: 0;
-  margin: 44px 0 12px;
+  margin: 46px 0 14px;
   color: var(--wine);
 }
-#page .code { margin: 18px 0 0; font-size: .95rem }
+#page h3 {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(1.15rem,1.6vw,1.35rem);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  margin: 30px 0 10px;
+  color: var(--wine);
+}
+#page h4 {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  margin: 22px 0 8px;
+  color: var(--cocoa);
+  scroll-margin-top: 110px;
+}
+#page h2 code, #page h3 code, #page h4 code {
+  font-size: .9em;
+  font-weight: 700;
+  background: #f5dfae;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+#page .code { margin: 18px 0 0; font-size: .95rem; padding-right: 76px }
 #page .out { max-width: none; margin: -4px 24px 26px; background: #fffdf8; white-space: pre-wrap }
 #page .out.no { background: var(--pink) }
 #page .snip:not(:has(+.out)) .code { margin-bottom: 24px }
-#page ul { padding-left: 1.2em }
-#page li { margin-bottom: .4em }
-#page table { width: 100%; border-collapse: collapse; margin: 20px 0 }
+#page ul, #page ol { padding-left: 1.3em; margin: 0 0 1.1em; max-width: 40em }
+#page li { margin-bottom: .45em }
+#page blockquote {
+  margin: 22px 0;
+  padding: 14px 20px;
+  border-left: 4px solid var(--wine);
+  background: #f8e8c3;
+  border-radius: 0 14px 14px 0;
+  max-width: 40em;
+}
+#page blockquote p:last-child { margin-bottom: 0 }
+#page hr {
+  border: 0;
+  border-top: 2px solid #ecd6a6;
+  margin: 36px 0;
+}
+#page strong { font-weight: 800 }
+#page li code, #page blockquote code { font-size: .88em; font-weight: 700 }
+#page table { width: 100%; border-collapse: collapse; margin: 20px 0 26px }
 #page th, #page td {
   text-align: left;
   vertical-align: top;
-  padding: 11px 12px 11px 0;
+  padding: 11px 14px 11px 0;
   border-bottom: 2px solid #ecd6a6;
 }
-#page th { white-space: nowrap }
-#page thead th { text-align: left; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; opacity: .7 }
-#page td code, #page th code { font-weight: 700 }
+#page thead th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .72; white-space: nowrap }
+#page tbody th { font-weight: 700 }
+#page td code, #page th code { font-weight: 700; font-size: .88em }
+#page .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch }
 .oven {
   background: var(--wine);
   color: var(--cream);
