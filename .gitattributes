@@ -1,0 +1,2 @@
+# Every text file uses LF, on every system. build.py --check compares files exactly.
+* text=auto eol=lf

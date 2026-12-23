@@ -1,6 +1,30 @@
 # Tirus website
 
-Plain HTML, CSS and JavaScript. View it through a server (the `tirus-site` entry in `.claude/launch.json`, port 8123), because browsers block the scripts when a file is opened directly.
+The website of **Tirus**, a compiled language that reads like Python and runs close to the speed of C, with the safety checks left on.
+
+> **Not public yet.** The site goes live when Tirus launches. See [Before launch](#before-launch).
+
+| Page | What it is |
+| :--- | :--- |
+| `index.html` | Homepage |
+| `docs.html` | The guide and reference, 24 pages |
+| `benchmarks.html` | Every speed test against C and Rust, wins and losses |
+| `roadmap.html` | What comes at launch and after it |
+| `404.html` | Shown by the host for addresses that don't exist |
+
+## View it on your computer
+
+You need Python 3, and nothing to install. In this folder, run:
+
+```
+python -m http.server 8123 --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8123>. Opening a file directly doesn't work, because browsers block the scripts. The fonts and three.js (for Misu, the mascot) load from the internet. The preview server doesn't show `404.html` by itself, so open it directly.
+
+## Make a change
+
+It's plain HTML, CSS and JavaScript, with no framework.
 
 | To change | Edit |
 | :--- | :--- |
@@ -11,13 +35,38 @@ Plain HTML, CSS and JavaScript. View it through a server (the `tirus-site` entry
 | How something looks | `css/`, one file per section, plus shared `base`, `layout`, `nav`, `buttons` and `code` |
 | How something moves or reacts | `js/home/`, one file per part |
 | Misu | `js/misu/`: `poses` (how she stands in each section), `body`, `face`, `beans`, `coffee`, `talk`, `wobble`, `friend` (Matcha) |
-| A docs page | `js/docs/pages/`, one file per page. The order is in `js/docs/toc.js` |
+| A docs page | The Markdown file in `docs/` of the compiler repository, then sync (see below). The order is in `js/docs/toc.js` |
 | Speed figures and code samples | `js/data/` |
 
-`index.html`, `docs.html`, `roadmap.html` and `404.html` are built, so don't edit them by hand. `python build.py --check` says whether they are up to date.
+**Don't edit the five pages in the table at the top by hand.** `python build.py` joins them from their parts. `python build.py --check` says whether they are up to date.
 
-The roadmap page follows `ROADMAP.md` in the compiler repository. It names stages, not version numbers or dates.
+### Sync the docs
 
-Run every sample in `js/data/samples.js` and `js/data/compare.js` through the compiler after changing it, and again whenever the compiler changes. The same goes for the "Break it" message in `compare.js`.
+The docs pages are generated from the compiler repository. Run this there, with both folders next to each other:
 
-`404.html` is served by the host for addresses that don't exist. The preview server doesn't do that, so open it directly to look at it.
+```
+python tools/sync_website_docs.py --out ../tirus-website
+```
+
+Add `--check` to only see which pages are out of date.
+
+### Keep it true
+
+- **Speed figures** come from `benchmarks/REPORT.md` in the compiler repository. `js/data/bench.js` has each test and `js/data/speed.js` the averages, so change both.
+- **Code samples:** run every sample in `js/data/samples.js` and `js/data/compare.js` through the compiler after changing it, and whenever the compiler changes. The same goes for the "Break it" message in `compare.js`.
+- **The roadmap page** follows `ROADMAP.md` in the compiler repository. It names stages, not version numbers or dates.
+
+## Before launch
+
+Search the files for `PRE-LAUNCH` to find the exact places.
+
+- [ ] Measure all speeds again with the release build, and count n-body once instead of three times.
+- [ ] Check that the Tirus program on the homepage compiles. It needs struct fields on one line, planned for Tirus 0.6.
+- [ ] Update the samples to the 0.6 syntax and sync the docs.
+- [ ] Give "Get Tirus" a real download.
+- [ ] Set the web address, and make the links in `404.html` work at every depth.
+- [ ] Choose a license.
+
+## License
+
+None chosen yet, so all rights are reserved for now.
