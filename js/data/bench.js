@@ -1,15 +1,15 @@
 // Every test behind the speed bars, for the benchmarks page.
 // Source: benchmarks/REPORT.md in the compiler repository, part A, medium size, measured on 2026-12-23 (Tirus 0.5).
 // For each test: Tirus's fastest time in ms, and Tirus's time divided by C's and by Rust's (below 1 means Tirus was faster).
-// Their geometric means give the homepage figures in speed.js (1.024 / 0.891 on one thread, 1.064 / 0.922 on 16): keep both in step.
+// Their geometric means give the homepage figures in speed.js (1.106 / 0.953 on one thread, 1.140 / 0.994 on 16): keep both in step.
 // PRE-LAUNCH: measure again with the release build.
 export const TESTS = [
-  { id: "01_nbody/scalar", name: "N-body gravity, plain loops", what: "8,000 bodies pulling on each other, every pair, for 100 steps",
-    one: { ms: 32426, c: 1.0, rust: 1.0 }, many: { ms: 4003, c: 0.96, rust: 0.96 } },
-  { id: "01_nbody/blocked", name: "N-body gravity, blocks of 8", what: "The same simulation, 8 bodies at a time",
-    one: { ms: 7545, c: 0.45, rust: 0.38 }, many: { ms: 982, c: 0.59, rust: 0.42 } },
-  { id: "01_nbody/blocked_unroll", name: "N-body gravity, blocks of 8, unrolled", what: "The same blocks, with the inner loop written out by hand",
+  // N-body counts once. Each language uses its fastest version, which is blocked_unroll for all three.
+  { id: "01_nbody/blocked_unroll", name: "N-body gravity", what: "8,000 bodies pulling on each other, 8 at a time, for 100 steps. Each language’s fastest version",
     one: { ms: 7539, c: 1.0, rust: 0.5 }, many: { ms: 981, c: 1.02, rust: 0.49 } },
+  // Shown, but left out of the averages and the counts: it is the same simulation again.
+  { id: "01_nbody/scalar", name: "N-body gravity, plain loops", what: "The same simulation, written the simple way. Not counted in the average", extra: true,
+    one: { ms: 32426, c: 1.0, rust: 1.0 }, many: { ms: 4003, c: 0.96, rust: 0.96 } },
   { id: "02_tiled_matmul", name: "Matrix multiplication", what: "Two 1536×1536 matrices, in tiles that fit in the cache",
     one: { ms: 546, c: 1.05, rust: 1.05 }, many: { ms: 86.8, c: 1.06, rust: 1.04 } },
   { id: "03_perft", name: "Chess move counting", what: "Every legal position 6 moves deep from the start: 119 million",

@@ -24,7 +24,7 @@ function show() {
         <small>Tirus ${ms(tirus)} ms, ${NAME[vs]} ${ms(other)} ms${t.note?.[vs] ? `. ${t.note[vs]}` : ""}</small></li>`).join("");
   if (shown) grow();
 
-  const speeds = rows.filter(r => r.speed !== null).map(r => r.speed);
+  const speeds = rows.filter(r => r.speed !== null && !r.t.extra).map(r => r.speed);
   const mean = Math.exp(speeds.reduce((s, x) => s + Math.log(x), 0) / speeds.length);
   const faster = speeds.filter(s => s > 1.05).length, level = speeds.filter(s => s >= .95 && s <= 1.05).length;
   sum.textContent = `On average, Tirus runs at ${mean.toFixed(2)}× ${NAME[vs]}’s speed. Of ${speeds.length} tests: faster in ${faster}, level (within 5%) in ${level}, slower in ${speeds.length - faster - level}.`;

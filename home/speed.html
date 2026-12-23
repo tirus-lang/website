@@ -9,8 +9,8 @@
       <details class="how">
         <summary>How we measured</summary>
         <ul>
-          <li>13 tests: an n-body gravity simulation of 8,000 bodies, written three ways (plain loops, loops in blocks of 8, and those blocks unrolled), matrix multiplication, counting every legal chess position a few moves deep, two graph searches, two in-memory databases, sorting, text parsing, an interpreter, and bulk error handling.</li>
-          <li>An AMD Ryzen 7 260 laptop running Windows 11, the fastest of five runs each (two or three for the longest tests, ten where times varied). Single-threaded means one thread each. Multithreaded means 16 threads each, for all three languages; one of the graph searches has no multithreaded version, so that view has 12 tests.</li>
+          <li>11 tests: an n-body gravity simulation of 8,000 bodies (each language’s fastest version), matrix multiplication, counting every legal chess position a few moves deep, two graph searches, two in-memory databases, sorting, text parsing, an interpreter, and bulk error handling.</li>
+          <li>An AMD Ryzen 7 260 laptop running Windows 11, the fastest of five runs each (two or three for the longest tests, ten where times varied). Single-threaded means one thread each. Multithreaded means 16 threads each, for all three languages; one of the graph searches has no multithreaded version, so that view has 10 tests.</li>
           <li>C with Clang 23.1 (<code>-O3 -march=native</code>), Rust 1.100 (<code>opt-level=3</code>, <code>target-cpu=native</code>), Tirus with <code>--release -O3 --march native</code>.</li>
           <li>Every test prints the same output in all three languages.</li>
         </ul>

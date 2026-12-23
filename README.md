@@ -60,7 +60,7 @@ Add `--check` to only see which pages are out of date.
 
 Search the files for `PRE-LAUNCH` to find the exact places.
 
-- [ ] Measure all speeds again with the release build, and count n-body once instead of three times.
+- [ ] Measure all speeds again with the release build.
 - [ ] Check that the Tirus program on the homepage compiles. It needs struct fields on one line, planned for Tirus 0.6.
 - [ ] Update the samples to the 0.6 syntax and sync the docs.
 - [ ] Give "Get Tirus" a real download.
