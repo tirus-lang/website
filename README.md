@@ -2,7 +2,7 @@
 
 The website of **Tirus**, a compiled language that reads like Python and runs close to the speed of C, with the safety checks left on.
 
-> **Not public yet.** The site goes live when Tirus launches. See [Before launch](#before-launch).
+> **This is a preview.** The site is served by GitHub Pages from `main`, so every push updates it. Tirus itself can’t be downloaded yet. See [Before launch](#before-launch).
 
 | Page | What it is |
 | :--- | :--- |
@@ -20,7 +20,7 @@ You need Python 3, and nothing to install. In this folder, run:
 python -m http.server 8123 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:8123>. Opening a file directly doesn't work, because browsers block the scripts. The fonts and three.js (for Misu, the mascot) load from the internet. The preview server doesn't show `404.html` by itself, so open it directly.
+Then open <http://127.0.0.1:8123>. Opening a file directly doesn't work, because browsers block the scripts. The fonts and three.js (for Misu, the mascot) load from the internet.
 
 ## Make a change
 
@@ -64,7 +64,8 @@ Search the files for `PRE-LAUNCH` to find the exact places.
 - [ ] Check that the Tirus program on the homepage compiles. It needs struct fields on one line, planned for Tirus 0.6.
 - [ ] Update the samples to the 0.6 syntax and sync the docs.
 - [ ] Give "Get Tirus" a real download.
-- [ ] Set the web address, and make the links in `404.html` work at every depth.
+- [ ] Remove the `noindex` line in `shared/head.html`, which keeps the site out of search engines, and the "Preview" line in the footer.
+- [ ] If the web address changes, check the `<base>` line in `pages/404.html`.
 - [ ] Choose a license.
 
 ## License

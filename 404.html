@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Tirus</title>
-<!-- PRE-LAUNCH: links here are relative, so they work for a missing page at the top level only.
-     Once the web address is known, make them start with "/" (or the site's folder). -->
+<!-- The host shows this page at any depth, so every link starts from the site's root: /website/ on GitHub Pages, / everywhere else. -->
+<script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/website/' : '/') + '">')</script>
 <meta name="robots" content="noindex"><!-- remove at launch -->
 <meta name="theme-color" content="#5a1230">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -22,7 +22,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<a class="skip" href="#lost">Skip to content</a>
+<a class="skip" href="#lost" onclick="location.hash='lost';return false">Skip to content</a>
 <canvas id="slice" aria-hidden="true"></canvas>
 <p id="say" aria-hidden="true"></p>
 

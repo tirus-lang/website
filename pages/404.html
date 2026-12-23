@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Tirus</title>
-<!-- PRE-LAUNCH: links here are relative, so they work for a missing page at the top level only.
-     Once the web address is known, make them start with "/" (or the site's folder). -->
+<!-- The host shows this page at any depth, so every link starts from the site's root: /website/ on GitHub Pages, / everywhere else. -->
+<script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/website/' : '/') + '">')</script>
 {{ shared/head.html }}
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
@@ -17,7 +17,7 @@
 {{ shared/three.html }}
 </head>
 <body>
-<a class="skip" href="#lost">Skip to content</a>
+<a class="skip" href="#lost" onclick="location.hash='lost';return false">Skip to content</a>
 <canvas id="slice" aria-hidden="true"></canvas>
 <p id="say" aria-hidden="true"></p>
 
