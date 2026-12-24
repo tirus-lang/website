@@ -44,15 +44,34 @@ const PATTERNS = {
     }
   },
 
-  // Two sets of ripples that cross
-  ripples: field((x, y, w, h) => (Math.cos(Math.hypot(x - w * .22, (y - h * 1.1) * 1.6) / 9) + Math.cos(Math.hypot(x - w * .8, (y - h * 1.1) * 1.6) / 9)) / 2),
+  // Memory cells in a neat grid, which grow, tilt and tumble into a pile (after "Schotter" by Georg Nees, 1968)
+  tumble(ctx, w, h) {
+    let seed = 5;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647 * 2 - 1; // the same pile on every visit
+    const step = 28, rows = Math.ceil(h / step);
+    for (let row = 0; row < rows; row++) {
+      const t = row / (rows - 1), chaos = t ** 1.7;
+      for (let x = (w % step) / 2 - step / 2; x < w + step; x += step) {
+        const half = mix(2.5, step * .68, t ** .9) * (1 + random() * .25 * chaos);
+        ctx.save();
+        ctx.translate(x + random() * step * .5 * chaos, (row + .5) * step + random() * step * .6 * chaos);
+        ctx.rotate(random() * 1.3 * chaos);
+        ctx.fillRect(-half, -half, half * 2, half * 2);
+        ctx.restore();
+      }
+    }
+    // the bottom of the pile, with no gaps
+    for (let x = 0; x < w + step; x += step / 2) {
+      ctx.save();
+      ctx.translate(x, h + random() * 6);
+      ctx.rotate(random());
+      ctx.fillRect(-step * .8, -step * .8, step * 1.6, step * 1.6);
+      ctx.restore();
+    }
+  },
 
-  // Level lines that fold up and down, so the flat stripes look pleated
-  folds: field((x, y, w) => {
-    const pleat = w / Math.max(1, Math.round(w / 460)), at = (x / pleat % 1) * 4; // level, up, level, down
-    const lift = at < 1 ? 0 : at < 2 ? smooth(at - 1) : at < 3 ? 1 : 1 - smooth(at - 3);
-    return Math.cos((y + 62 * lift) / 4.95);
-  }),
+  // A sunrise: wide arcs across the whole screen
+  sunrise: field((x, y, w, h) => Math.cos(Math.hypot((x / w - .5) * h * 2.3, y - h * 1.5) / 5.2)),
 
   // Dots that grow
   dots(ctx, w, h) {
