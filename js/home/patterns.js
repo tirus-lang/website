@@ -15,6 +15,22 @@ function ribbon(ctx, h, at) {
   ctx.fill();
 }
 
+// A pattern from a formula that gives -1 to 1 for each point. Only the peaks are filled at the top, and everything at the bottom.
+const field = formula => (ctx, w, h) => {
+  const { width, height } = ctx.canvas, scale = width / w, values = new Float32Array(width * (height + 1));
+  for (let y = 0, i = 0; y <= height; y++) for (let x = 0; x < width; x++) values[i++] = formula(x / scale, y / scale, w, h);
+  ctx.fillRect(0, 0, w, h);
+  const image = ctx.getImageData(0, 0, width, height);
+  for (let y = 0, i = 0; y < height; y++) {
+    const level = 1.12 - 2.3 * Math.min(1, y / height / .95);
+    for (let x = 0; x < width; x++, i++) {
+      const v = values[i], slope = Math.hypot(x + 1 < width ? values[i + 1] - v : v - values[i - 1], values[i + width] - v);
+      image.data[i * 4 + 3] = 255 * Math.min(1, Math.max(0, (v - level) / Math.max(.01, slope) + .5)); // soft edges, one pixel wide
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+};
+
 const PATTERNS = {
   // Waves that swell
   waves(ctx, w, h) {
@@ -28,46 +44,15 @@ const PATTERNS = {
     }
   },
 
-  // Bubbles of every size, which crowd together
-  bubbles(ctx, w, h) {
-    let seed = 7;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647; // the same bubbles on every visit
-    ctx.beginPath();
-    for (let n = w * h / 260; n > 0; n--) {
-      const t = random() ** .55;
-      dot(ctx, random() * w, t * h, mix(1, 5 + 17 * random(), t ** 1.6));
-    }
-    for (let x = 0; x < w + 20; x += 13) dot(ctx, x, h - 4 - random() * 14, 17 + random() * 14);
-    ctx.fill();
-  },
+  // Two sets of ripples that cross
+  ripples: field((x, y, w, h) => (Math.cos(Math.hypot(x - w * .22, (y - h * 1.1) * 1.6) / 9) + Math.cos(Math.hypot(x - w * .8, (y - h * 1.1) * 1.6) / 9)) / 2),
 
-  // Fish scales whose rings get thicker
-  scales(ctx, w, h, from, to) {
-    const size = 42, rows = Math.ceil(h / (size / 2));
-    for (let row = 0; row <= rows; row++) {
-      const y = size + row * size / 2, line = mix(1, size * .36, (row / (rows - 3)) ** 1.3);
-      for (let x = row % 2 ? 0 : size; x < w + size; x += size * 2) {
-        ctx.fillStyle = line < size * .3 ? from : to; // solid once the rings touch, or thin seams show
-        ctx.beginPath(); dot(ctx, x, y, size); ctx.fill();
-        ctx.lineWidth = line;
-        for (const ring of [1, .68, .36]) { ctx.beginPath(); ctx.arc(x, y, Math.max(1, size * ring - line / 2), 0, 7); ctx.stroke(); }
-      }
-    }
-    ctx.fillStyle = to;
-    ctx.fillRect(0, h - 3, w, 3);
-  },
-
-  // Single lines that each split into eight
-  split(ctx, w, h) {
-    const roots = Math.max(1, Math.round(w / 420)), part = w / roots, slot = part / 8;
-    for (let r = 0; r < roots; r++) for (let i = 0; i < 8; i++) {
-      const start = (r + .5) * part, move = r * part + (i + .5) * slot - start;
-      ribbon(ctx, h, t => {
-        const slope = move / h * 6 * Math.max(0, t / .7 * (1 - t / .7)) / .7;
-        return [start + move * smooth(t / .7), mix(1.2 * Math.hypot(1, slope), slot / 2 + 1, smooth((t - .4) / .56) ** 1.5)];
-      });
-    }
-  },
+  // Level lines that fold up and down, so the flat stripes look pleated
+  folds: field((x, y, w) => {
+    const pleat = w / Math.max(1, Math.round(w / 460)), at = (x / pleat % 1) * 4; // level, up, level, down
+    const lift = at < 1 ? 0 : at < 2 ? smooth(at - 1) : at < 3 ? 1 : 1 - smooth(at - 3);
+    return Math.cos((y + 62 * lift) / 4.95);
+  }),
 
   // Dots that grow
   dots(ctx, w, h) {
@@ -83,16 +68,10 @@ const PATTERNS = {
     for (let x = -step * 2; x < w + step * 2; x += step) ribbon(ctx, h, t => [x + 20 * Math.sin(t * 7 + x / 130) * (1 - t * .5), mix(0, step / 2 + 2, smooth(t / .95) ** 1.1)]);
   },
 
-  // Liquid
-  liquid(ctx, w, h) {
-    for (const [level, shift, alpha] of [[.3, 0, .35], [.48, 2, .6], [.7, 4.4, 1]]) {
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let x = 0; x <= w + 8; x += 8) ctx.lineTo(x, h * (level + .12 * Math.sin(x / 210 + shift) + .06 * Math.sin(x / 95 - shift)));
-      ctx.lineTo(w + 8, h);
-      ctx.fill();
-    }
+  // Straight lines that thicken
+  lines(ctx, w, h) {
+    const count = 9, step = h / count;
+    for (let i = 0; i < count; i++) { const thick = mix(2, step + 1, i / (count - 1)); ctx.fillRect(0, (i + 1) * step - thick, w, thick); }
   },
 };
 
