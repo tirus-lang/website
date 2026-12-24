@@ -3,30 +3,33 @@ body.docs { background: #fff }
 body.docs > header { position: static; background: #000; color: #fff }
 .shelf { background: #fff; color: #000 }
 .shelf {
+  --menu: calc(var(--side) + 286px);
   display: grid;
-  grid-template-columns: 270px minmax(0,760px);
+  grid-template-columns: var(--menu) minmax(0,760px);
   gap: clamp(32px,6vw,96px);
-  max-width: 1240px;
-  margin: auto;
-  padding: 60px max(4vw,20px) 90px;
+  background: linear-gradient(90deg,#000 var(--menu),#fff 0);
 }
 aside {
+  --ground: #000; --ink: #fff; --soft: #b0b0b0;
   position: sticky;
-  top: 24px;
+  top: 0;
   align-self: start;
-  max-height: calc(100vh - 48px);
+  max-height: 100vh;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #999 transparent;
-  padding: 4px 10px 20px 4px;
+  scrollbar-color: #555 transparent;
+  padding: 34px 24px 40px var(--side);
+  background: #000;
+  color: #fff;
 }
+#page { padding: 54px 24px 90px 0 }
 .menu { display: none }
 #find {
   width: 100%;
   font: 500 1rem var(--sans);
   color: inherit;
-  background: #f3f3f3;
-  border: 2px solid #000;
+  background: #1c1c1c;
+  border: 2px solid #555;
   border-radius: 14px;
   padding: 11px 14px;
   margin-bottom: 8px;
@@ -35,7 +38,7 @@ aside {
   font: 600 1.1rem var(--sans);
   letter-spacing: 0;
   margin: 20px 0 6px;
-  color: #000;
+  color: #fff;
 }
 #list a {
   display: block;
@@ -45,8 +48,8 @@ aside {
   font-size: 1rem;
   line-height: 1.35;
 }
-#list a:hover { background: #ececec }
-#list a[aria-current] { background: #000; color: #fff }
+#list a:hover { background: #262626 }
+#list a[aria-current] { background: #fff; color: #000 }
 #list a.soon::after {
   content: "soon";
   font-size: .75rem;
@@ -146,8 +149,9 @@ aside {
 #list [hidden] { display: none }
 
 @media (max-width:900px) {
-  .shelf { grid-template-columns: minmax(0,1fr); gap: 26px; padding-top: 30px }
-  aside { position: static; max-height: none; overflow: visible; padding: 0 }
+  .shelf { grid-template-columns: minmax(0,1fr); gap: 0; background: #fff }
+  aside { position: static; max-height: none; overflow: visible; padding: 0 var(--side) 24px }
+  #page { padding: 34px var(--side) 70px }
   .menu { display: inline-flex }
   #toc { display: none; margin-top: 16px }
   #toc.open { display: block }

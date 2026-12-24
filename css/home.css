@@ -28,9 +28,6 @@
 .flood canvas { position: sticky; top: 0; display: block; width: 100%; height: 100svh; color: var(--to) }
 .flood.small-only { display: none }
 
-/* The patterns between sections (js/home/patterns.js) */
-.gap { height: 280px; background: var(--from); margin: -1px 0 }
-.gap canvas { display: block; width: 100%; height: 100% }
 /* A wall whose level lines look crooked */
 .wall { height: 252px; display: grid; background: #6f7f92; row-gap: 3px }
 .wall i { background: repeating-linear-gradient(90deg,#000 0 42px,#9cc7ff 42px 84px) }

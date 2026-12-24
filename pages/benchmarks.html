@@ -28,7 +28,7 @@
   <p class="sum" id="sum" aria-live="polite"></p>
   <ol class="tests" id="board"></ol>
 </section>
-<section id="why">
+<section class="paper" id="why">
   <h2>Where the speed comes from, and where it leaks.</h2>
   <ul class="reasons">
     <li><b>Checks it can prove away</b><p>When the compiler can prove an index is always in range, as in <code>for i in 0..n</code> over a list of length <code>n</code>, it drops that bounds check. The ones it can’t prove stay.</p></li>

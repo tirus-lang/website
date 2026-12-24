@@ -70,8 +70,18 @@ const PATTERNS = {
     }
   },
 
-  // A sunrise: wide arcs across the whole screen
-  sunrise: field((x, y, w, h) => Math.cos(Math.hypot((x / w - .5) * h * 2.3, y - h * 1.5) / 5.2)),
+  // Slow liquid layers. Black and yellow are far apart, so the layers go through the colours in between.
+  pour(ctx, w, h) {
+    ["#241700", "#4d3300", "#805700", "#b57f00", "#e3ab00", "#ffd60a"].forEach((color, i, all) => {
+      const t = i / (all.length - 1), high = h * mix(.13, .07, t), wide = Math.max(w, 700);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w + 6; x += 6) ctx.lineTo(x, h * mix(.2, .8, t) + high * Math.sin(x / wide * 6.5 + i * 1.15) + high * .55 * Math.sin(x / wide * 11 - i * 1.9 + 1));
+      ctx.lineTo(w + 6, h);
+      ctx.fill();
+    });
+  },
 
   // Dots that grow
   dots(ctx, w, h) {

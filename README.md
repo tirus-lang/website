@@ -42,7 +42,7 @@ It's plain HTML, CSS and JavaScript, with no framework.
 
 ### The look
 
-- Black and white first. Yellow and blue each mark a new part of the homepage, and an optical illusion makes the change.
+- Black first. White, yellow and blue each mark a new part of the homepage, and a pattern makes the change. The other pages are black at the top and white where you read. The docs have a black menu beside a white page.
 - **Red means "check this"**: `mut`, `var`, `par`, `own` and errors. Don't use it for decoration.
 - Say "multi-core", not a number of threads. The exact processor belongs under "How we measured".
 
