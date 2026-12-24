@@ -1,8 +1,11 @@
 <section class="dots paper" id="speed">
+  <h2>90% of C’s speed.<br>100% of the checks.</h2>
+  <dl class="averages" id="averages"></dl>
+  <p class="small">C and Rust: the average of eleven tests (ten on multi-core), with Tirus’s bounds and overflow checks on. One of them is a hash map, where Rust’s default hash is slower but resists attacks. With a simple hash like ours, the one-core average against Rust would be about 0.98×. Python: one program, the race above, using NumPy on one core.</p>
   <div class="beside">
-    <h2>We lost some of these.</h2>
+    <h3>All eleven tests</h3>
     <div>
-      <p>Eleven tests against C and Rust, with every bounds and overflow check left on. Right of the line, Tirus is faster. Left of it, we have work to do.</p>
+      <p>Right of the line, Tirus is faster. Left of it, the other language is.</p>
       <div class="tabs" role="group" aria-label="Compare with"><button data-vs="c">Against C</button><button data-vs="rust">Against Rust</button></div>
     </div>
   </div>

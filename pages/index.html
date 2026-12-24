@@ -20,22 +20,24 @@
 <div class="blend" style="--from:#fff;--to:#000"></div>
 {{ home/layout.html }}
 
-{{ home/grey.html }}
-
+<div class="blend" style="--from:#000;--to:#9cc7ff"></div>
 {{ home/review.html }}
 
 <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 {{ home/own.html }}
 
-<div class="flood" style="--from:#000;--to:#ffd60a" aria-hidden="true"><canvas data-tilt="1.45"></canvas></div>
+<div class="flood" style="--from:#000;--to:#ffd60a" aria-hidden="true"><canvas id="tunnel"></canvas></div>
 {{ home/cores.html }}
 
+<div class="blend" style="--from:#ffd60a;--to:#fff"></div>
 {{ home/dots.html }}
+<div class="blend blinds" style="--from:#fff;--to:#000"></div>
 
 {{ home/fit.html }}
 
 <div class="flood" style="--from:#000;--to:#9cc7ff" aria-hidden="true"><canvas data-tilt="0.75"></canvas></div>
 {{ home/start.html }}
+<div class="blend blinds" style="--from:#9cc7ff;--to:#000"></div>
 </main>
 {{ shared/footer.html }}
 <script type="module" src="js/home.js"></script>

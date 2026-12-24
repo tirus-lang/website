@@ -49,7 +49,7 @@
 <section class="race paper" id="race">
   <h2>Same maths. Same answer.<br>Very different finish times.</h2>
   <ol class="lanes" id="lanes"></ol>
-  <p class="small">10,000 points, 50,000 steps, one core. The numbers are speed compared with Python, which uses NumPy here. C and Rust use a list of structs, Tirus a <code>slab</code>. <button class="text" id="again">Race again</button></p>
+  <p class="small">The program you just broke, with 10 times as many steps and on one core. The numbers are speed compared with Python, which uses NumPy here. C and Rust use a list of structs, Tirus a <code>slab</code>. <button class="text" id="again">Race again</button></p>
   <div class="versus">
     <div>
       <h3>Read all four. Then pick the one you’d rather review.</h3>
@@ -60,9 +60,10 @@
         <ul>
           <li>AMD Ryzen 7 260 laptop, Windows 11.</li>
           <li>Python 3.12 with NumPy 2.5, C with Clang 23.1 (<code>-O3</code>), Rust 1.100 (<code>opt-level=3</code>), Tirus with <code>--release -O3</code>. No CPU-specific flags.</li>
-          <li>Whole program, start to finish. Two rounds of 12 to 14 runs each, taking turns. We averaged the medians of the two rounds.</li>
-          <li>All four print <code>-0.8678943847150984</code>.</li>
-          <li>10,000 points is the size where NumPy came closest.</li>
+          <li>Whole program, start to finish. Three rounds of 11 runs each, taking turns. We averaged the results of the three rounds.</li>
+          <li>10,000 points and 50,000 steps. The program above runs 5,000 steps, which is too quick to time well.</li>
+          <li>All four print <code>Point 500 is at x = 9.768104201632642</code>.</li>
+          <li>10,000 points is the size where NumPy came closest, out of the five we tried.</li>
         </ul>
       </details>
     </div>
@@ -83,12 +84,7 @@
   <div class="tabs" role="group" aria-label="Memory layout"><button data-layout="list">List of structs</button><button data-layout="slab">Tirus slab</button></div>
 </section>
 
-<section class="grey" id="grey">
-  <h2>That bar is one flat grey.</h2>
-  <div class="stripe"></div>
-  <p class="row"><button class="btn" id="prove" aria-pressed="false">Prove it</button><span id="proof" aria-live="polite">It looks darker on the right. It isn’t. Looking right isn’t proof.</span></p>
-</section>
-
+<div class="blend" style="--from:#000;--to:#9cc7ff"></div>
 <section class="review sky-blue" id="review">
   <div class="beside">
     <div>
@@ -134,7 +130,7 @@ send(<b>own</b> letter)
   </div>
 </section>
 
-<div class="flood" style="--from:#000;--to:#ffd60a" aria-hidden="true"><canvas data-tilt="1.45"></canvas></div>
+<div class="flood" style="--from:#000;--to:#ffd60a" aria-hidden="true"><canvas id="tunnel"></canvas></div>
 <section class="cores yellow" id="cores">
   <h2><span>for</span> <span class="plus">par for</span></h2>
   <p class="lead">One extra word, and the loop runs on all your cores. If the loop could have a data race, it won’t compile.</p>
@@ -146,11 +142,15 @@ send(<b>own</b> letter)
   <p class="row"><button class="btn" id="clock">Run it in real time</button></p>
 </section>
 
+<div class="blend" style="--from:#ffd60a;--to:#fff"></div>
 <section class="dots paper" id="speed">
+  <h2>90% of C’s speed.<br>100% of the checks.</h2>
+  <dl class="averages" id="averages"></dl>
+  <p class="small">C and Rust: the average of eleven tests (ten on multi-core), with Tirus’s bounds and overflow checks on. One of them is a hash map, where Rust’s default hash is slower but resists attacks. With a simple hash like ours, the one-core average against Rust would be about 0.98×. Python: one program, the race above, using NumPy on one core.</p>
   <div class="beside">
-    <h2>We lost some of these.</h2>
+    <h3>All eleven tests</h3>
     <div>
-      <p>Eleven tests against C and Rust, with every bounds and overflow check left on. Right of the line, Tirus is faster. Left of it, we have work to do.</p>
+      <p>Right of the line, Tirus is faster. Left of it, the other language is.</p>
       <div class="tabs" role="group" aria-label="Compare with"><button data-vs="c">Against C</button><button data-vs="rust">Against Rust</button></div>
     </div>
   </div>
@@ -159,6 +159,7 @@ send(<b>own</b> letter)
   <p id="score" aria-live="polite"></p>
   <p><a href="benchmarks.html">See the times and how we measured</a></p>
 </section>
+<div class="blend blinds" style="--from:#fff;--to:#000"></div>
 
 <section class="fit" id="fit">
   <h2>When to use it, and when to walk away.</h2>
@@ -199,6 +200,7 @@ fn main():
   <p class="lead">One file, one command, no project to set up.</p>
   <p class="row"><a class="btn" href="docs.html#start">Read the tutorial</a><span>Downloads are coming soon, for Windows and Linux.</span></p>
 </section>
+<div class="blend blinds" style="--from:#9cc7ff;--to:#000"></div>
 </main>
 <footer>
   <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>

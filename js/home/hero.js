@@ -51,7 +51,7 @@ const BREAKS = {
 
 const $ = id => document.getElementById(id);
 const swarm = startSwarm($("swarm"), { aside: true });
-for (const c of document.querySelectorAll(".flood canvas")) startSwarm(c, { tilt: +c.dataset.tilt });
+for (const c of document.querySelectorAll(".flood canvas[data-tilt]")) startSwarm(c, { tilt: +c.dataset.tilt });
 const buttons = [...document.querySelectorAll("[data-break]")];
 
 const paint = line => line

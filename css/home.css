@@ -50,15 +50,6 @@
 .memory sub { font-size: .6em; align-self: end }
 .f0 { background: #fff; color: #000 } .f1 { background: #9cc7ff; color: #000 } .f2 { background: #4a4a4a; color: #fff }
 
-/* The bar is one flat grey. Only what is behind it changes. */
-.grey { --ground: #000; --ink: #fff; position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: end; gap: 40px; isolation: isolate; overflow: clip }
-.grey::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#000 15%,#fff 85%); transition: opacity .9s }
-.grey.proved { --ground: #000 }
-.grey.proved::before { opacity: 0 }
-.grey .stripe { grid-column: 1/-1; height: clamp(60px,9vw,110px); background: #808080; order: 1 }
-.grey .row { order: 2; grid-column: 1/-1; margin: 0!important }
-.grey h2 { grid-column: 1; max-width: 8em }
-.grey #proof { background: #000; padding: 6px 12px; border-radius: 6px }
 
 .review .code { font-size: clamp(.8rem,1.2vw,1.05rem) }
 .suspects { display: grid; gap: 6px; font-size: clamp(.9rem,1.35vw,1.15rem) }
@@ -93,6 +84,11 @@
 .clocks .bar { grid-column: 1/-1; height: 16px; border: 2px solid #000 }
 .clocks .bar i { display: block; height: 100%; background: #000; transform-origin: 0 0 }
 
+.averages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px; margin: 50px 0 24px }
+.averages dt, .averages small { font-size: 1rem; font-weight: 400; letter-spacing: 0; line-height: 1.4 }
+.averages dd { margin: 0; font-size: clamp(2.8rem,6.4vw,5.6rem); line-height: 1.1; font-weight: 600; letter-spacing: -.045em }
+.averages small { margin-left: .8em }
+.dots .beside { margin-top: 70px }
 .plot { list-style: none; padding: 0; margin: 50px 0 10px }
 .plot li { display: grid; grid-template-columns: minmax(0,17em) minmax(0,1fr) 8em; gap: 20px; align-items: center; min-height: 46px }
 .plot div { position: relative; height: 46px; background: linear-gradient(#000,#000) 50% 0/2px 100% no-repeat }
@@ -116,6 +112,7 @@
 
 @media (max-width:860px) {
   .hero { display: block }
+  .averages { grid-template-columns: 1fr }
   .flood.small-only { display: block }
   .hero::after { display: none }
   .sky { position: sticky; top: 0; z-index: 2; margin: 0 calc(var(--side)*-1); background: var(--ground) }

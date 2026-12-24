@@ -33,7 +33,8 @@ It's plain HTML, CSS and JavaScript, with no framework.
 | The menu, the footer, or what every page loads | `shared/`. Then run `python build.py` |
 | How something looks | `css/`: `site` (every page), `home`, `pages` (benchmarks, roadmap, 404) and `docs` |
 | How something moves or reacts | `js/home/`, one file per part |
-| The swarm and the illusion that changes the background | `js/home/swarm.js`. Each `flood` in `pages/index.html` sets its two colours |
+| The swarm, and the circles that change the background | `js/home/swarm.js`. Each `flood` in `pages/index.html` sets its two colours |
+| The tunnel before the yellow section | `js/home/tunnel.js` |
 | A docs page | The Markdown file in `docs/` of the compiler repository, then sync (see below). The order is in `js/docs/toc.js` |
 | Speed figures and code samples | `js/data/` |
 
