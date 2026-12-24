@@ -1,0 +1,7 @@
+fn send(own letter: str):
+    println("Sent: {letter}")
+
+fn main():
+    letter = "Dear compiler"
+    send(own letter)
+    println(letter)

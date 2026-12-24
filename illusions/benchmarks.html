@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Built from pages/benchmarks.html by build.py. Edit the parts, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks | Tirus</title>
+<meta name="description" content="Tirus, C and Rust on 11 tests, single-threaded and multi-core: every result, including the ones Tirus loses.">
+<meta name="robots" content="noindex"><!-- PRE-LAUNCH: remove -->
+<meta name="theme-color" content="#000">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- never holds up the page -->
+<noscript><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#tests">Skip to the tests</a>
+<header>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Main"><a href="docs.html">Docs</a><a href="benchmarks.html" aria-current="page">Benchmarks</a><a href="roadmap.html">Roadmap</a></nav>
+</header>
+<main>
+<section class="top">
+  <h1>Wins, losses and near misses.</h1>
+  <p class="lead">Eleven tests in Tirus, C and Rust. Each figure is Tirus’s average speed compared with the other language. Above 1×, Tirus is faster.</p>
+  <dl class="tally" id="tally"></dl>
+  <p class="small">One of these tests is a hash map, where Rust’s default hash is slower but safer against attacks. With a simple hash like Tirus’s, the one-core average against Rust would be about 0.98×.</p>
+</section>
+<section class="paper" id="tests">
+  <h2>Every test.</h2>
+  <p class="lead">Each bar is Tirus’s speed. The red line is the other language: past it, Tirus is faster.</p>
+  <div class="pick">
+    <div class="tabs" role="group" aria-label="Threads"><button data-threads="one">One core</button><button data-threads="many">Multi-core</button></div>
+    <div class="tabs" role="group" aria-label="Compare with"><button data-vs="c">Against C</button><button data-vs="rust">Against Rust</button></div>
+  </div>
+  <p class="sum" id="sum" aria-live="polite"></p>
+  <ol class="tests" id="board"></ol>
+</section>
+<section class="paper" id="why">
+  <h2>Where the speed comes from, and where it leaks.</h2>
+  <ul class="reasons">
+    <li><b>Checks it can prove away</b><p>When the compiler can prove an index is always in range, as in <code>for i in 0..n</code> over a list of length <code>n</code>, it drops that bounds check. The ones it can’t prove stay.</p></li>
+    <li><b>Struct of arrays, built in</b><p>A <code>slab</code> stores each field in its own array, so a loop over one field reads memory in order and fills whole SIMD registers.</p></li>
+    <li><b>No aliasing guesswork</b><p>Ownership means two names can’t change the same data at once. The compiler tells LLVM which pointers never overlap. In C you’d need <code>restrict</code>, and you’d have to be right.</p></li>
+    <li><b>The leaks</b><p>Chess move counting calls many tiny functions, which Tirus doesn’t copy into the caller often enough yet. Shortest paths pays for bounds checks, and the hash map trails C. Plain integer loops, which these tests barely show, can be 1.3 to 8 times slower than C because of overflow checks.</p></li>
+  </ul>
+</section>
+<section class="paper" id="measured">
+  <h2>How we measured.</h2>
+  <ul class="method">
+    <li>An AMD Ryzen 7 260 laptop (8 cores, 16 threads) running Windows 11. Multi-core means 16 threads for all three languages.</li>
+    <li>C with Clang 23.1 (<code>-O3 -march=native</code>), Rust 1.100 (<code>opt-level=3</code>, <code>target-cpu=native</code>), Tirus with <code>--release -O3 --march native</code>. All three use LLVM.</li>
+    <li>No fast-math in any language. Tirus keeps its overflow and bounds checks on.</li>
+    <li>Each test times only the work itself, not start-up or creating the input. One exception favours Tirus: the C shortest-paths program also times filling its lists. Times are the fastest of five runs (two or three for the longest tests, ten where times varied).</li>
+    <li>Every test prints the same output in all three languages.</li>
+    <li>These are speeds only. On 16 threads Tirus can use more memory than Rust: 3 times as much for radix sort, and nearly twice for text parsing and arena allocation.</li>
+    <li>The averages are geometric means, the usual way to average speed ratios.</li>
+  </ul>
+  <p>These figures come from a development build. We’ll measure again before release.</p>
+</section>
+</main>
+<footer>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Footer"><a href="docs.html#start">Getting started</a><a href="docs.html#ownership">Ownership</a><a href="docs.html#std">Standard library</a><a href="docs.html#errors">Error codes</a><a href="benchmarks.html">Benchmarks</a><a href="roadmap.html">Roadmap</a></nav>
+  <p class="small">Preview of the launch site. Speeds will be measured again before release.</p>
+</footer>
+<script type="module" src="js/bench.js"></script>
+</body>
+</html>

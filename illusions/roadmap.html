@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Built from pages/roadmap.html by build.py. Edit the parts, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap | Tirus</title>
+<meta name="description" content="What Tirus can do at launch, what comes next, and what it will never have.">
+<meta name="robots" content="noindex"><!-- PRE-LAUNCH: remove -->
+<meta name="theme-color" content="#000">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- never holds up the page -->
+<noscript><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#launch">Skip to the plan</a>
+<header>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Main"><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="roadmap.html" aria-current="page">Roadmap</a></nav>
+</header>
+<main>
+<section class="top">
+  <h1>No dates. Just the order.</h1>
+  <p class="lead">What’s in the box at launch, what follows, and what we’ll never add.</p>
+</section>
+<section class="paper">
+  <ol class="stages">
+    <li id="launch"><div><p class="state">At launch</p><h2>Enough to build with</h2></div><ul>
+      <li><b>Everyday library.</b> Lists, text, files, folders, maths and running other programs.</li>
+      <li><b>Multi-core loops</b> with <code>par for</code>.</li>
+      <li><b>C libraries,</b> with the unsafe part fenced off.</li>
+      <li><b>Editor support.</b> Colours, and errors while you type.</li>
+      <li><b>More speed.</b> The goal is within 10% of C in every test.</li>
+      <li><b>Windows and Linux.</b></li></ul></li>
+    <li id="together"><div><p class="state">Next</p><h2>Threads and networking</h2></div><ul>
+      <li><b>Background threads</b> that always finish before their block ends.</li>
+      <li><b>Safe sharing.</b> A possible data race is a compile error.</li>
+      <li><b>TCP and simple HTTP,</b> with HTTPS through an existing library. We won’t write our own encryption.</li></ul></li>
+    <li id="share"><div><p class="state">After that</p><h2>Packages</h2></div><ul>
+      <li><b>One line to add one,</b> from Git or a folder on your computer.</li>
+      <li><b>A lock file,</b> so your project builds the same way next year.</li>
+      <li><b>First official packages:</b> regex, CSV, TOML, command-line options and SQLite.</li></ul></li>
+    <li id="set"><div><p class="state">Then</p><h2>1.0, and a promise</h2></div><ul>
+      <li><b>Stability.</b> Until 1.0, a new version may ask you to change your code. After it, written rules say what can’t change.</li>
+      <li><b>Every library function</b> documented and reviewed.</li></ul></li>
+  </ol>
+</section>
+<section id="never">
+  <h2>Never.</h2>
+  <ul class="never"><li>A garbage collector</li><li>Lifetime syntax like <code>&amp;'a</code></li><li>Inheritance</li><li>Hidden exceptions</li><li>Hidden conversions</li></ul>
+</section>
+</main>
+<footer>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Footer"><a href="docs.html#start">Getting started</a><a href="docs.html#ownership">Ownership</a><a href="docs.html#std">Standard library</a><a href="docs.html#errors">Error codes</a><a href="benchmarks.html">Benchmarks</a><a href="roadmap.html">Roadmap</a></nav>
+  <p class="small">Preview of the launch site. Speeds will be measured again before release.</p>
+</footer>
+</body>
+</html>

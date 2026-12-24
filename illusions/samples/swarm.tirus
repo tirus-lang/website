@@ -1,0 +1,20 @@
+struct Point:
+    x: f64, y: f64, z: f64
+
+fn drift(mut swarm: slab[Point]):
+    dt = 0.004
+    par for p in mut swarm:
+        dx = 10.0 * (p.y - p.x)
+        dy = p.x * (28.0 - p.z) - p.y
+        dz = p.x * p.y - p.z * 8.0 / 3.0
+        p.x += dx * dt
+        p.y += dy * dt
+        p.z += dz * dt
+
+fn main():
+    var swarm = slab[Point](10000)
+    for i in 0..10000:
+        mut swarm.push(Point(x: i.to_f64() * 0.001, y: 1.0, z: 20.0))
+    for _ in 0..5000:
+        drift(mut swarm)
+    println("Point 500 is at x = {swarm[500].x}")

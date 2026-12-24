@@ -1,0 +1,87 @@
+/* The accent has one meaning on this site: "check this". Don't use it as decoration. */
+:root {
+  color-scheme: dark;
+  --ground: #000;
+  --raised: #171717;
+  --ink: #fff;
+  --soft: #b0b0b0;
+  --check: #ff5533;
+  --sans: "Familjen Grotesk","Segoe UI",system-ui,sans-serif;
+  --mono: "JetBrains Mono",Consolas,monospace;
+  --side: max(5vw,20px,50vw - 700px);
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 19px/1.5 var(--sans); overflow-x: clip }
+h1, h2 { margin: 0; font-weight: 600; letter-spacing: -.03em; text-wrap: balance }
+h1 { font-size: clamp(2.7rem,5.6vw,5.4rem); line-height: .98 }
+h2 { font-size: clamp(1.8rem,2.7vw,2.5rem); line-height: 1.08 }
+p { margin: 0; max-width: 34em }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+.skip { position: absolute; left: 16px; top: -90px; z-index: 5; padding: 12px; background: var(--ink); color: var(--ground) }
+.skip:focus { top: 16px }
+.lead { font-size: clamp(1.15rem,1.55vw,1.4rem); line-height: 1.4; margin-top: 1.3em; max-width: 27em }
+.small { font-size: .88rem; color: var(--soft); margin-top: 18px }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 8px; background: var(--ink); color: var(--ground); font: 600 1.05rem var(--sans); text-decoration: none; cursor: pointer }
+.btn:hover { text-decoration: underline; text-underline-offset: 4px }
+.link { padding: 12px 0; font-weight: 600; text-underline-offset: 5px }
+
+body > header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--side) }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.45rem; font-weight: 700; letter-spacing: -.03em; text-decoration: none }
+body > header nav { display: flex; gap: 4px 26px }
+body > header nav a { padding: 12px 0; text-decoration: none; font-size: 1rem }
+body > header nav a:hover { text-decoration: underline; text-underline-offset: 5px }
+
+
+/* Grounds. Each one sets every colour it needs, so nothing inside has to know where it is. */
+.paper { --ground: #fff; --raised: #f0f0f0; --ink: #000; --soft: #595959; --check: #d22d0c }
+.sky-blue { --ground: #9cc7ff; --raised: #000; --ink: #000; --soft: #16324f; --check: #b32100 }
+.yellow { --ground: #ffd60a; --raised: #000; --ink: #000; --soft: #4a3d00; --check: #b32100 }
+section { background: var(--ground); color: var(--ink) }
+/* The patterns between sections (js/home/patterns.js) */
+.gap { height: 280px; background: var(--from); margin: -1px 0 }
+.gap canvas { display: block; width: 100%; height: 100% }
+section:not(.hero) { padding: clamp(70px,11vw,150px) var(--side) }
+h3 { margin: 0; font-size: clamp(1.35rem,1.9vw,1.7rem); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; text-wrap: balance }
+section:not(.hero) h2 { font-size: clamp(2.3rem,5vw,4.6rem); line-height: 1 }
+section p + p { margin-top: .8em }
+section p.row { margin-top: 30px }
+details { margin-top: 22px; max-width: 40em }
+summary { cursor: pointer; font-weight: 600; min-height: 44px; display: list-item; padding: 8px 0 }
+details li { margin-bottom: 6px }
+p code, li code { font: 400 .86em var(--mono) }
+.beside { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 30px 6vw; align-items: start }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 }
+.tabs button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 8px; background: none; color: var(--ink); font: 500 1rem var(--sans); cursor: pointer }
+.tabs [aria-pressed=true] { background: var(--ink); color: var(--ground) }
+.text { border: 0; background: none; color: inherit; font: 600 1em var(--sans); text-decoration: underline; text-underline-offset: 4px; padding: 12px 4px; cursor: pointer }
+
+footer { background: #000; color: #fff; padding: 60px var(--side); display: grid; grid-template-columns: auto minmax(0,1fr); gap: 20px 60px; align-items: center }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 26px; justify-content: flex-end }
+footer nav a { padding: 12px 0; text-underline-offset: 5px; text-decoration-color: #777 }
+footer .small { grid-column: 1/-1; max-width: none; margin: 0 }
+
+/* Code. The coloured words are the ones to check. */
+pre { margin: 0; font: 400 .8rem/1.55 var(--mono); font-variant-ligatures: none }
+.code { background: #171717; color: #fff; border-radius: 10px; padding: 18px 20px; overflow-x: auto; scrollbar-width: thin; --check: #ff5533; --soft: #b0b0b0 }
+.paper .code { background: #000 } .sky-blue .code, .yellow .code { background: #000 }
+.code code { font: inherit }
+.code b { color: var(--check) }
+.code em, .code i { font-style: normal; color: var(--soft) }
+.code q { quotes: none }
+
+@media (max-width:860px) {
+  body { font-size: 17px }
+  body > header nav { gap: 16px }
+  body > header nav a { font-size: .92rem }
+  .beside { grid-template-columns: minmax(0,1fr) }
+  footer { grid-template-columns: minmax(0,1fr) }
+  footer nav { justify-content: flex-start }
+  .code { font-size: .74rem; padding: 14px }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none!important; transition: none!important }
+}

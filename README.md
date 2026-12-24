@@ -4,6 +4,13 @@ The website of **Tirus**, a compiled language that reads like Python and runs cl
 
 > **This is a preview.** The site is served by GitHub Pages from `main`, so every push updates it. Tirus itself can’t be downloaded yet. See [Before launch](#before-launch).
 
+**Two designs are live.** `main` is the published copy of both:
+
+| Address | Design | Branch to edit |
+| :--- | :--- | :--- |
+| https://tirus-lang.github.io/website/ | Cake | `site-cake` |
+| https://tirus-lang.github.io/website/illusions/ | Illusions | `site-illusions` |
+
 | Page | What it is |
 | :--- | :--- |
 | `index.html` | Homepage |

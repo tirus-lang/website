@@ -1,0 +1,238 @@
+<!doctype html>
+<!-- Built from pages/index.html by build.py. Edit the parts, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirus: for people with trust issues</title>
+<meta name="description" content="Tirus is a compiled programming language that is short enough to read, strict enough to catch mistakes and fast enough to ship, whoever or whatever wrote the code.">
+<meta name="robots" content="noindex"><!-- PRE-LAUNCH: remove -->
+<meta name="theme-color" content="#000">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- never holds up the page -->
+<noscript><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<a class="skip" href="#break">Skip to the code</a>
+<header>
+  <a class="brand" href="index.html" aria-current="page"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Main"><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="roadmap.html">Roadmap</a></nav>
+</header>
+<main>
+<section id="top" class="hero">
+  <div class="sky"><canvas id="swarm" aria-hidden="true"></canvas></div>
+  <div class="open">
+    <h1>A programming language for people with trust issues.</h1>
+    <p class="lead">Your AI writes code faster than you can check it. Tirus is a compiled language built for the checking: short to read, strict about mistakes, and fast.</p>
+    <p class="row"><a class="btn" href="#break">Try to break it</a><a class="link" href="docs.html">Read the docs</a></p>
+    <p class="small">Coming soon, for Windows and Linux.</p>
+  </div>
+  <div class="bench" id="break">
+    <h2>This is all the code behind those 10,000 points.</h2>
+    <p>Go on, sabotage it.</p>
+    <div class="picks" role="group" aria-label="Ways to break the program">
+      <button data-break="mut">Hide a change</button>
+      <button data-break="race">Make the cores collide</button>
+      <button data-break="end">Read past the end</button>
+    </div>
+    <pre class="code" tabindex="0" aria-label="swarm.tirus"><code id="code"></code></pre>
+    <div class="result" id="result" aria-live="polite"><pre id="out"></pre><p id="why"></p></div>
+    <p class="row"><button class="btn" id="run">Run it again</button></p>
+    <p class="small">The code and messages are real Tirus. Your browser draws the points with JavaScript, using the same equations.</p>
+  </div>
+</section>
+
+<div class="flood small-only" style="--from:#000;--to:#fff" aria-hidden="true"><canvas data-tilt="0"></canvas></div>
+<section class="race paper" id="race">
+  <h2>Same maths. Same answer.<br>Very different finish times.</h2>
+  <ol class="lanes" id="lanes"></ol>
+  <p class="small">The program you just broke, with 10 times as many steps and on one core. The numbers are speed compared with Python, which uses NumPy here. C and Rust use a list of structs, Tirus a <code>slab</code>. <button class="text" id="again">Race again</button></p>
+  <div class="versus">
+    <div>
+      <h3>Read all four. Then pick the one you’d rather review.</h3>
+      <div class="tabs" role="group" aria-label="Show the program in" id="langs"></div>
+      <p id="langnote"></p>
+      <details>
+        <summary>How we measured</summary>
+        <ul>
+          <li>AMD Ryzen 7 260 laptop, Windows 11.</li>
+          <li>Python 3.12 with NumPy 2.5, C with Clang 23.1 (<code>-O3</code>), Rust 1.100 (<code>opt-level=3</code>), Tirus with <code>--release -O3</code>. No CPU-specific flags.</li>
+          <li>Whole program, start to finish. Three rounds of 11 runs each, taking turns. We averaged the results of the three rounds.</li>
+          <li>10,000 points and 50,000 steps. The program above runs 5,000 steps, which is too quick to time well.</li>
+          <li>All four print <code>Point 500 is at x = 9.768104201632642</code>.</li>
+          <li>10,000 points is the size where NumPy came closest, out of the five we tried.</li>
+        </ul>
+      </details>
+    </div>
+    <pre class="code" tabindex="0"><code id="versus"></code></pre>
+  </div>
+</section>
+
+<div class="gap" data-pattern="waves" style="--from:#fff;--to:#000" aria-hidden="true"></div>
+<section class="layout" id="layout">
+  <div class="beside">
+    <h2>The trick is where the numbers sit.</h2>
+    <div>
+      <p>Your code says <code>b.x</code>, as if each point were one neat bundle. In memory, a <code>slab</code> keeps all the <code>x</code> values together, then all the <code>y</code>, then all the <code>z</code>. The processor can load several at once with SIMD instructions.</p>
+      <p>You can do this in C or Rust by restructuring your program. Rust then ties with Tirus. Here, it’s one word: <code>slab</code>.</p>
+      <p class="small">Why isn’t this the default in C or Rust? Their code can point at a whole struct, so its fields have to sit together. That’s also better when you need one whole point at a time, so Tirus has ordinary lists too.</p>
+    </div>
+  </div>
+  <div class="memory" id="memory" role="img" aria-label="Memory cells. A list of structs stores x, y, z, x, y, z. A slab stores every x, then every y, then every z."></div>
+  <div class="tabs" role="group" aria-label="Memory layout"><button data-layout="list">List of structs</button><button data-layout="slab">Tirus slab</button></div>
+</section>
+
+<div class="gap" data-pattern="tumble" style="--from:#000;--to:#9cc7ff" aria-hidden="true"></div>
+<section class="review sky-blue" id="review">
+  <div class="beside">
+    <div>
+      <h2>One of these calls quietly changes your data.</h2>
+      <p class="lead">Your AI wrote this Python. Click the guilty line.</p>
+    </div>
+    <div>
+      <div class="suspects" id="suspects">
+        <code>prices = [4.5, 3.0, 6.0]</code>
+        <button data-line="total"><code>s = total(prices)</code></button>
+        <button data-line="cheapest"><code>low = cheapest(prices)</code></button>
+        <button data-line="average"><code>mean = average(prices)</code></button>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite">Three calls, no function bodies. Which one would you open first?</p>
+    </div>
+  </div>
+  <div class="beside after">
+    <div>
+      <h3>Now try it in Tirus.</h3>
+      <p>If a function can change an argument you pass it, the call has to say <code>mut</code>. Leave it out, and the program doesn’t compile.</p>
+      <p class="small">Rust marks the call too, with <code>&amp;mut</code>. Python and many others don’t, because it keeps calls shorter to write. We chose the extra word: when AI does the writing, your time goes into reading.</p>
+    </div>
+    <pre class="code" tabindex="0"><code id="honest"></code></pre>
+  </div>
+</section>
+
+<div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section class="own" id="own">
+  <h2>Give it away, and you can’t use it.</h2>
+  <p class="lead">Using memory after it has been freed is a classic cause of crashes and security holes. In Tirus, that mistake doesn’t compile.</p>
+  <ol class="steps">
+    <li><code>letter = <q>"Dear compiler"</q></code> <span>You own the letter.</span></li>
+    <li><code>send(<b>own</b> letter)</code> <span>You give it to <code>send</code>, which frees it when it’s done.</span></li>
+    <li><code><s>println(letter)</s></code> <span>It’s gone, so this line is a compile error.</span></li>
+  </ol>
+  <div class="beside">
+    <div>
+      <h3>So who frees the memory?</h3>
+      <p>The compiler works it out. Every value has one owner, and its memory is freed when that owner goes out of scope. There’s no garbage collector, and nothing to free by hand. If a value needs several owners, ask for <code>Shared</code>.</p>
+      <p class="small">Python, Java and Go use a garbage collector instead: easier to write for, but it costs memory and time while the program runs. C leaves it to you. Rust made ownership popular, and we chose it too. The price is that you sometimes have to copy a value or rearrange your code.</p>
+    </div>
+    <div>
+      <div class="tabs" role="group" aria-label="Show the error for"><button data-for="you">The error for you</button><button data-for="ai">The error for your AI</button></div>
+      <pre class="message" id="message" aria-live="polite"></pre>
+      <p class="small" id="messagenote"></p>
+    </div>
+  </div>
+</section>
+
+<div class="gap" data-pattern="pour" style="--from:#000;--to:#ffd60a" aria-hidden="true"></div>
+<section class="cores yellow" id="cores">
+  <h2><span>for</span> <span class="plus">par for</span></h2>
+  <p class="lead">One extra word, and the loop runs on all your cores. If the loop could have a data race, it won’t compile.</p>
+  <div class="clocks">
+    <div><b>Multi-core</b><div class="bar"><i id="barmany"></i></div><output id="many" aria-live="off">4.0 s</output></div>
+    <div><b>One core</b><div class="bar"><i id="barone"></i></div><output id="one" aria-live="off">32.4 s</output></div>
+  </div>
+  <p id="wait" aria-live="polite">These are measured times: 8,000 bodies pulling on each other, and the same answer both times.</p>
+  <p class="row"><button class="btn" id="clock">Replay it in real time</button></p>
+  <div class="exact">
+    <h3>The same answer on any number of cores, down to the last bit.</h3>
+    <p>Computers round decimal numbers, so adding them in a different order can change the last digits. Pick a number of cores, and your browser adds up a million fractions (1/1 + 1/2 + 1/3 and so on), split the way that many cores would split them.</p>
+    <div class="tabs" role="group" aria-label="Number of cores"><button data-cores="1">1 core</button><button data-cores="2">2 cores</button><button data-cores="4">4 cores</button><button data-cores="8">8 cores</button></div>
+    <dl class="sums" id="sums">
+      <div><dt>The usual way: each core adds its share</dt><dd id="usualsum">14.392726722864989</dd></div>
+      <div><dt>The Tirus way: always in the same order</dt><dd id="tirussum">14.392726722865724</dd></div>
+    </dl>
+    <p id="sumnote" aria-live="polite"></p>
+    <p class="small">Your browser adds the shares one after another, so it works on any computer, however many cores it has. The Tirus line follows the same steps as a real Tirus program and ends in the same digits.</p>
+    <div class="beside">
+      <div>
+        <h4>Who needs this?</h4>
+        <p>Most programs never notice. It matters when tiny differences grow, as in weather and orbit simulations, or pile up, as in long signal and phase calculations. It also helps when a test compares two runs. The rounding is still there, but it’s the same every time.</p>
+      </div>
+      <div>
+        <h4>Why doesn’t everyone do it?</h4>
+        <p>OpenMP for C and Rayon for Rust both say that the order of a parallel sum isn’t fixed. That leaves them free to add up the parts in whatever order they finish. We gave up that freedom, because a bug is much easier to find when the answer doesn’t move.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gap" data-pattern="dots" style="--from:#ffd60a;--to:#fff" aria-hidden="true"></div>
+<section class="dots paper" id="speed">
+  <h2>90% of C’s speed.<br>100% of the checks.</h2>
+  <dl class="averages" id="averages"></dl>
+  <p class="small">C and Rust: the average of eleven tests (ten on multi-core), with Tirus’s bounds and overflow checks on. One of them is a hash map, where Rust’s default hash is slower but resists attacks. With a simple hash like ours, the one-core average against Rust would be about 0.98×. Python: one program, the race above, using NumPy on one core.</p>
+  <div class="beside">
+    <h3>All eleven tests</h3>
+    <div>
+      <p>Right of the line, Tirus is faster. Left of it, the other language is.</p>
+      <div class="tabs" role="group" aria-label="Compare with"><button data-vs="c">Against C</button><button data-vs="rust">Against Rust</button></div>
+    </div>
+  </div>
+  <ol class="plot" id="plot"></ol>
+  <p class="key"><span><i></i>One core</span><span><i class="ring"></i>Multi-core</span></p>
+  <p id="score" aria-live="polite"></p>
+  <p><a href="benchmarks.html">See the times and how we measured</a></p>
+</section>
+<div class="gap" data-pattern="threads" style="--from:#fff;--to:#000" aria-hidden="true"></div>
+
+<section class="fit" id="fit">
+  <h2>When to use it, and when to walk away.</h2>
+  <div class="columns">
+    <div>
+      <h3>A good fit</h3>
+      <ul>
+        <li><b>Number-heavy programs.</b> Simulations, matrices, statistics, graphs.</li>
+        <li><b>Loops that take too long in Python</b> and look too scary in C.</li>
+        <li><b>Code an AI wrote</b> and you have to sign off.</li>
+        <li><b>C libraries.</b> Call functions that take numbers and pointers directly, with the risky part inside <code>unsafe</code>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Not yet</h3>
+      <ul>
+        <li><b>Web servers.</b> Threads and networking come after launch.</li>
+        <li><b>Projects that need lots of packages.</b> There’s no package manager yet.</li>
+        <li><b>Tight integer loops.</b> Plain ones can still be 1.3 to 8 times slower than C. We’re working on it.</li>
+        <li><b>A Mac.</b> Tirus is for Windows and Linux. No Mac version is planned.</li>
+      </ul>
+    </div>
+  </div>
+  <p>The syntax can still change before 1.0. <a href="roadmap.html">See the roadmap</a></p>
+</section>
+
+<div class="flood" style="--from:#000;--to:#9cc7ff" aria-hidden="true"><canvas data-tilt="0.75"></canvas></div>
+<section class="start sky-blue" id="start">
+  <h2>Famous first words.</h2>
+  <div class="terminal">
+    <pre tabindex="0"><code><i>hello.tirus</i>
+fn main():
+    println("Trust me.")</code></pre>
+    <pre tabindex="0"><code><i>terminal</i>
+&gt; tirusc run hello.tirus
+<b>Trust me.</b></code></pre>
+  </div>
+  <p class="lead">One file, one command, no project to set up.</p>
+  <p class="row"><a class="btn" href="docs.html#start">Read the tutorial</a><span>Downloads are coming soon, for Windows and Linux.</span></p>
+</section>
+<div class="gap" data-pattern="lines" style="--from:#9cc7ff;--to:#000" aria-hidden="true"></div>
+</main>
+<footer>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Footer"><a href="docs.html#start">Getting started</a><a href="docs.html#ownership">Ownership</a><a href="docs.html#std">Standard library</a><a href="docs.html#errors">Error codes</a><a href="benchmarks.html">Benchmarks</a><a href="roadmap.html">Roadmap</a></nav>
+  <p class="small">Preview of the launch site. Speeds will be measured again before release.</p>
+</footer>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>
