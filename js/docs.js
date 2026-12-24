@@ -10,7 +10,7 @@ function open(first) {
   const raw = location.hash.slice(1), [pageId, subId] = raw.split("--");
   const n = Math.max(0, all.findIndex(p => p.id === pageId)), p = all[n], a = all[n - 1], b = all[n + 1];
   page.innerHTML = `<h1>${esc(p.title)}</h1><p class="lead">${p.lead}</p>` +
-    (p.body ?? `<div class="oven"><b>Still in the oven.</b><p>This page isn’t written yet.</p></div><h2>What it will cover</h2><ul>${p.soon.map(s => `<li>${s}</li>`).join("")}</ul>`) +
+    (p.body ?? `<div class="unwritten"><b>Not written yet.</b></div><h2>What it will cover</h2><ul>${p.soon.map(s => `<li>${s}</li>`).join("")}</ul>`) +
     `<nav class="turn" aria-label="Previous and next page">${a ? `<a href="#${a.id}"><small>Back</small>${esc(a.title)}</a>` : ""}${b ? `<a class="next" href="#${b.id}"><small>Next</small>${esc(b.title)}</a>` : ""}</nav>`;
   document.title = `${p.title} | Tirus docs`;
   list.querySelectorAll("a").forEach(l => l.hash === "#" + p.id ? l.setAttribute("aria-current", "page") : l.removeAttribute("aria-current"));

@@ -1,6 +1,6 @@
 # Tirus website
 
-The website of **Tirus**, a compiled language that reads like Python and runs close to the speed of C, with the safety checks left on.
+The website of **Tirus**, a compiled language that reads like Python and runs close to the speed of C, with the safety checks left on. The site’s idea: a programming language for people with trust issues.
 
 > **This is a preview.** The site is served by GitHub Pages from `main`, so every push updates it. Tirus itself can’t be downloaded yet. See [Before launch](#before-launch).
 
@@ -20,7 +20,7 @@ You need Python 3, and nothing to install. In this folder, run:
 python -m http.server 8123 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:8123>. Opening a file directly doesn't work, because browsers block the scripts. The fonts and three.js (for Misu, the mascot) load from the internet.
+Then open <http://127.0.0.1:8123>. Opening a file directly doesn't work, because browsers block the scripts. The fonts load from the internet.
 
 ## Make a change
 
@@ -29,16 +29,21 @@ It's plain HTML, CSS and JavaScript, with no framework.
 | To change | Edit |
 | :--- | :--- |
 | Homepage words | `home/`, one file per section. Then run `python build.py` |
-| Roadmap words | `roadmap/`, one file per stage. Then run `python build.py` |
+| Benchmarks and roadmap words, or the frame of a page | `pages/`. Then run `python build.py` |
 | The menu, the footer, or what every page loads | `shared/`. Then run `python build.py` |
-| The frame of a page | `pages/`. Then run `python build.py` |
-| How something looks | `css/`, one file per section, plus shared `base`, `layout`, `nav`, `buttons` and `code` |
+| How something looks | `css/`: `site` (every page), `home`, `pages` (benchmarks, roadmap, 404) and `docs` |
 | How something moves or reacts | `js/home/`, one file per part |
-| Misu | `js/misu/`: `poses` (how she stands in each section), `body`, `face`, `beans`, `coffee`, `talk`, `wobble`, `friend` (Matcha) |
+| The swarm and the illusion that changes the background | `js/home/swarm.js`. Each `flood` in `pages/index.html` sets its two colours |
 | A docs page | The Markdown file in `docs/` of the compiler repository, then sync (see below). The order is in `js/docs/toc.js` |
 | Speed figures and code samples | `js/data/` |
 
 **Don't edit the five pages in the table at the top by hand.** `python build.py` joins them from their parts. `python build.py --check` says whether they are up to date.
+
+### The look
+
+- Black and white first. Yellow and blue each mark a new part of the homepage, and an optical illusion makes the change.
+- **Red means "check this"**: `mut`, `var`, `par`, `own` and errors. Don't use it for decoration.
+- Say "multi-core", not a number of threads. The exact processor belongs under "How we measured".
 
 ### Sync the docs
 
@@ -52,8 +57,8 @@ Add `--check` to only see which pages are out of date.
 
 ### Keep it true
 
-- **Speed figures** come from `benchmarks/REPORT.md` in the compiler repository. `js/data/bench.js` has each test and `js/data/speed.js` the averages, so change both.
-- **Code samples:** run every sample in `js/data/samples.js` and `js/data/compare.js` through the compiler after changing it, and whenever the compiler changes. The same goes for the "Break it" message in `compare.js`.
+- **Speed figures** come from `benchmarks/REPORT.md` in the compiler repository. They go in `js/data/bench.js`, and the pages work out the averages. `js/data/race.js` has the homepage race.
+- **Code samples:** run `samples/`, `js/data/samples.js` and the Tirus program in `js/data/compare.js` through the compiler after changing them, and whenever the compiler changes. The error messages in `js/home/hero.js`, `review.js` and `own.js` are real compiler output.
 - **The roadmap page** follows `ROADMAP.md` in the compiler repository. It names stages, not version numbers or dates.
 
 ## Before launch
@@ -61,10 +66,9 @@ Add `--check` to only see which pages are out of date.
 Search the files for `PRE-LAUNCH` to find the exact places.
 
 - [ ] Measure all speeds again with the release build.
-- [ ] Check that the Tirus program on the homepage compiles. It needs struct fields on one line, planned for Tirus 0.6.
-- [ ] Update the samples to the 0.6 syntax and sync the docs.
-- [ ] Give the site a real download, and change the "Coming soon" labels in `home/hero.html`, `shared/header.html` and `home/start.html` back to "Get Tirus".
-- [ ] Remove the `noindex` line in `shared/head.html`, which keeps the site out of search engines, and the "Preview" line in the footer.
+- [ ] Update the samples to the 0.6 syntax (`mut` before a method call goes away) and sync the docs.
+- [ ] Give the site a real download, and change the "Coming soon" labels in `home/hero.html` and `home/start.html`.
+- [ ] Remove the `noindex` line in `shared/head.html`, which keeps the site out of search engines, and the "Preview" line in `shared/footer.html`.
 - [ ] If the web address changes, check the `<base>` line in `pages/404.html`.
 - [ ] Choose a license.
 

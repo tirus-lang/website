@@ -1,0 +1,25 @@
+<section class="review sky-blue" id="review">
+  <div class="beside">
+    <div>
+      <h2>One of these calls quietly changes your data.</h2>
+      <p class="lead">Your AI wrote this Python. Click the guilty line.</p>
+    </div>
+    <div>
+      <div class="suspects" id="suspects">
+        <code>prices = [4.5, 3.0, 6.0]</code>
+        <button data-line="total"><code>s = total(prices)</code></button>
+        <button data-line="cheapest"><code>low = cheapest(prices)</code></button>
+        <button data-line="average"><code>mean = average(prices)</code></button>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite">Three calls, no function bodies. Which one would you open first?</p>
+    </div>
+  </div>
+  <div class="beside after">
+    <div>
+      <h3>Now try it in Tirus.</h3>
+      <p>If a function can change an argument you pass it, the call has to say <code>mut</code>. Leave it out, and the program doesn’t compile.</p>
+      <p class="small">Python has no such mark: any function can change a list you pass in. Rust does, with <code>&amp;mut</code>.</p>
+    </div>
+    <pre class="code" tabindex="0"><code id="honest"></code></pre>
+  </div>
+</section>

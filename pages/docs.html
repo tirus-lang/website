@@ -6,27 +6,23 @@
 <title>Tirus docs</title>
 <meta name="description" content="Learn Tirus: first steps, ownership, errors, running on many cores and the command line.">
 {{ shared/head.html }}
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/nav.css">
-<link rel="stylesheet" href="css/buttons.css">
-<link rel="stylesheet" href="css/code.css">
 <link rel="stylesheet" href="css/docs.css">
 </head>
 <body class="docs">
 <a class="skip" href="#page" id="skip">Skip to content</a>
 {{ shared/header.html }}
-<div class="shelf">
+<div class="shelf paper">
   <aside>
-    <button class="btn small menu" id="menu" aria-expanded="false" aria-controls="toc">All pages</button>
+    <button class="btn menu" id="menu" aria-expanded="false" aria-controls="toc">All pages</button>
     <div id="toc">
       <input id="find" type="search" placeholder="Find a page" aria-keyshortcuts="/" aria-label="Find a page" autocomplete="off">
       <nav id="list" aria-label="Docs pages"></nav>
-      <p class="fine" id="none" hidden>Nothing by that name.</p>
+      <p class="small" id="none" hidden>Nothing by that name.</p>
     </div>
   </aside>
   <main id="page" tabindex="-1"><noscript><p>The docs need JavaScript to show their pages.</p></noscript></main>
 </div>
+{{ shared/footer.html }}
 <script type="module" src="js/docs.js"></script>
 </body>
 </html>

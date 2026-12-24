@@ -5,44 +5,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Tirus</title>
+<meta name="description" content="This page does not exist.">
 <!-- The host shows this page at any depth, so every link starts from the site's root: /website/ on GitHub Pages, / everywhere else. -->
 <script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/website/' : '/') + '">')</script>
-<meta name="robots" content="noindex"><!-- remove at launch -->
-<meta name="theme-color" content="#5a1230">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex"><!-- PRE-LAUNCH: remove -->
+<meta name="theme-color" content="#000">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/nav.css">
-<link rel="stylesheet" href="css/buttons.css">
-<link rel="stylesheet" href="css/misu.css">
-<link rel="stylesheet" href="css/hero.css">
-<script>document.documentElement.classList.add('js')</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- never holds up the page -->
+<noscript><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<a class="skip" href="#lost" onclick="location.hash='lost';return false">Skip to content</a>
-<canvas id="slice" aria-hidden="true"></canvas>
-<p id="say" aria-hidden="true"></p>
-
-<header class="nav">
-  <a class="brand" href="./#top"><img src="logo.svg" alt="" width="30" height="30">Tirus</a>
-  <nav aria-label="Main"><a href="./#numbers">Numbers</a><a href="./#words">Language</a><a href="./#speed">Speed</a><a href="./#proof">Proof</a><a href="docs.html">Docs</a></nav>
-  <a class="btn small" href="./#start">Coming soon</a>
+<header>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Main"><a href="docs.html">Docs</a><a href="benchmarks.html">Benchmarks</a><a href="roadmap.html">Roadmap</a></nav>
 </header>
-
 <main>
-<section id="lost" class="hero lost" data-name="Lost" data-bg="wine">
-  <h1 data-split>Someone ate this page.</h1>
-  <div class="in hero-copy">
-    <p class="lead">It was here a moment ago. Now there are only crumbs.</p>
-    <p>The link may be old, or the address may have a typo. Everything else is still on the plate.</p>
-    <p class="row"><a class="btn" href="index.html">Take me home</a><a class="btn ghost" href="docs.html">Read the docs</a></p>
-  </div>
-  <div class="stage" data-pose="plan" data-say="Wasn’t me. Probably."></div>
+<section class="lost">
+  <h1>Index out of bounds.</h1>
+  <p class="lead">There’s no page at this address. We stopped here instead of guessing.</p>
+  <p class="row"><a class="btn" href="index.html">Back to the start</a><a class="link" href="docs.html">Read the docs</a></p>
 </section>
 </main>
-<script type="module" src="js/lost.js"></script>
+<footer>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>
+  <nav aria-label="Footer"><a href="docs.html#start">Getting started</a><a href="docs.html#ownership">Ownership</a><a href="docs.html#std">Standard library</a><a href="docs.html#errors">Error codes</a><a href="benchmarks.html">Benchmarks</a><a href="roadmap.html">Roadmap</a></nav>
+  <p class="small">Preview of the launch site. Speeds will be measured again before release.</p>
+</footer>
 </body>
 </html>

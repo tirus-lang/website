@@ -3,57 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tirus: pick me up</title>
-<meta name="description" content="Tirus is a native programming language that is easy to read and built for heavy number work: close to the speed of C, with memory freed for you and no garbage collector.">
+<title>Tirus: for people with trust issues</title>
+<meta name="description" content="Tirus is a compiled programming language that is short enough to read, strict enough to catch mistakes and fast enough to ship, whoever or whatever wrote the code.">
 {{ shared/head.html }}
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/nav.css">
-<link rel="stylesheet" href="css/buttons.css">
-<link rel="stylesheet" href="css/code.css">
-<link rel="stylesheet" href="css/misu.css">
-<link rel="stylesheet" href="css/hero.css">
-<link rel="stylesheet" href="css/numbers.css">
-<link rel="stylesheet" href="css/words.css">
-<link rel="stylesheet" href="css/ownership.css">
-<link rel="stylesheet" href="css/speed.css">
-<link rel="stylesheet" href="css/ai.css">
-<link rel="stylesheet" href="css/proof.css">
-<link rel="stylesheet" href="css/start.css">
-<link rel="stylesheet" href="css/stack.css">
-<link rel="stylesheet" href="css/footer.css">
-<script>document.documentElement.classList.add('js')</script>
-{{ shared/three.html }}
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<a class="skip" href="#numbers">Skip to content</a>
-<canvas id="slice" aria-hidden="true"></canvas>
-<p id="say" aria-hidden="true"></p>
-
+<a class="skip" href="#break">Skip to the code</a>
 {{ shared/header.html }}
-<nav class="rail" aria-label="Sections"></nav>
-
 <main>
 {{ home/hero.html }}
 
-{{ home/numbers.html }}
+<div class="flood small-only" style="--from:#000;--to:#fff" aria-hidden="true"><canvas data-tilt="0"></canvas></div>
+{{ home/race.html }}
 
-{{ home/words.html }}
+<div class="blend" style="--from:#fff;--to:#000"></div>
+{{ home/layout.html }}
 
-{{ home/ownership.html }}
+{{ home/grey.html }}
 
-{{ home/speed.html }}
+{{ home/review.html }}
 
-{{ home/ai.html }}
+<div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+{{ home/own.html }}
 
-{{ home/libraries.html }}
+<div class="flood" style="--from:#000;--to:#ffd60a" aria-hidden="true"><canvas data-tilt="1.45"></canvas></div>
+{{ home/cores.html }}
 
-{{ home/proof.html }}
+{{ home/dots.html }}
 
-{{ home/next.html }}
+{{ home/fit.html }}
 
+<div class="flood" style="--from:#000;--to:#9cc7ff" aria-hidden="true"><canvas data-tilt="0.75"></canvas></div>
 {{ home/start.html }}
 </main>
+{{ shared/footer.html }}
 <script type="module" src="js/home.js"></script>
 </body>
 </html>

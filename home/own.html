@@ -1,0 +1,17 @@
+<section class="own" id="own">
+  <p class="small">Every line in that wall is level. Your eyes disagree, which is why a compiler does the checking.</p>
+  <pre class="giant" tabindex="0"><code>letter = <q>"Dear compiler"</q>
+send(<b>own</b> letter)
+<s>println(letter)</s></code></pre>
+  <div class="beside">
+    <div>
+      <h2>Gone means gone.</h2>
+      <p><code>own</code> hands the letter over to <code>send</code>, so using it afterwards is a compile error. A value has one owner unless you ask for <code>Shared</code>, and its memory is freed when that owner goes out of scope. There’s no garbage collector, and nothing to free by hand.</p>
+    </div>
+    <div>
+      <div class="tabs" role="group" aria-label="Show the error for"><button data-for="you">The error for you</button><button data-for="ai">The error for your AI</button></div>
+      <pre class="message" id="message" aria-live="polite"></pre>
+      <p class="small" id="messagenote"></p>
+    </div>
+  </div>
+</section>

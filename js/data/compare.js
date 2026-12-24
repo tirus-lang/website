@@ -3,8 +3,6 @@
 // Python uses NumPy, because plain Python takes many times longer.
 // 10,000 is the size that suits NumPy best: with 1,000 or 100,000 its gap to Tirus is about 15 times or more.
 // The speeds in race.js are for exactly this code, so time it again after any change.
-// PRE-LAUNCH: the Tirus struct has its fields on one line, which the compiler does not accept yet (see dev/plans/BACKLOG.md).
-// The time was measured with one field per line. Before publishing, add the syntax or go back to one per line.
 export const COMPARE = {
   Python: `import numpy as np
 
@@ -83,15 +81,4 @@ fn main():
             b.y += dy * dt
             b.z += dz * dt
     println("Butterfly 500: {swarm[500].x}")`,
-};
-
-// "Break it": an off-by-one slip in the Tirus program above (the last butterfly is number 9,999, not 10,000)
-// and what Tirus prints when it runs. The message is real output of the compiler, with the file renamed.
-// "from" must match the painted Tirus code exactly, and the line number must match its last line.
-export const SLIP = {
-  from: "Butterfly 500: {swarm[500].x}",
-  to: "Butterfly 10000: {swarm[10000].x}",
-  says: `<i>$ tirusc run butterflies.tirus</i>
-<b>tirus trap [oob]</b> at butterflies.tirus:17: index 10000 out of bounds for length 10000
-<i>// It stops right there: no made-up number, no crash.</i>`,
 };

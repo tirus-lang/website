@@ -6,6 +6,6 @@
 // C averages 4.39 and Rust 4.50. That gap is timing noise, so both are shown as 4.5.
 // Python 3.12.10, NumPy 2.5.3, Clang 23.1.7 (-O3), rustc 1.100.1 (opt-level 3), Tirus main at 13c259c (--release -O3).
 // Rust and C keep a plain list of structs. Split into one list per field by hand, Rust ties with Tirus.
-// "How we measured" in home/compare.html repeats these details: update both.
+// "How we measured" in home/race.html repeats these details: update both.
 // PRE-LAUNCH: time these again with the release build, on an idle PC.
 export const race = { Python: 1, C: 4.5, Rust: 4.5, Tirus: 6.13 };

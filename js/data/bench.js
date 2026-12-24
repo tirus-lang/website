@@ -1,7 +1,7 @@
 // Every test behind the speed bars, for the benchmarks page.
 // Source: benchmarks/REPORT.md in the compiler repository, part A, medium size, measured on 2026-12-23 (Tirus 0.5).
 // For each test: Tirus's fastest time in ms, and Tirus's time divided by C's and by Rust's (below 1 means Tirus was faster).
-// Their geometric means give the homepage figures in speed.js (1.106 / 0.953 on one thread, 1.140 / 0.994 on 16): keep both in step.
+// Their geometric means are 1.106 / 0.953 on one thread and 1.140 / 0.994 on 16. The pages work them out from the rows below.
 // PRE-LAUNCH: measure again with the release build.
 export const TESTS = [
   // N-body counts once. Each language uses its fastest version, which is blocked_unroll for all three.

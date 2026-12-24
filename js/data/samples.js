@@ -1,18 +1,18 @@
 // Every sample shown on the site that comes from here has been run. `out` is its real output, `err` the code it must be refused with.
 export const CODE = {
   hello: { src: `fn main() -> i64:
-    println("Pick me up.")
-    0`, out: "Pick me up." },
+    println("Trust me.")
+    0`, out: "Trust me." },
   basics: { src: `fn area(width: f64, height: f64) -> f64:
     width * height
 
 fn main() -> i64:
-    name = "Misu"
+    name = "Ada"
     var slices = 3
     slices += 1
     println("{name} has {slices} slices")
     println("Tray size: {area(2.5, 4.0)}")
-    0`, out: "Misu has 4 slices\nTray size: 10.0" },
+    0`, out: "Ada has 4 slices\nTray size: 10.0" },
   frozen: { src: `fn main() -> i64:
     slices = 3
     slices += 1
@@ -32,12 +32,12 @@ fn serve(own order: Order):
     println("Served {order.name}")
 
 fn main() -> i64:
-    var order = Order(name: "tiramisu", slices: 2)
+    var order = Order(name: "pizza", slices: 2)
     show(order)
     add_slice(mut order)
     show(order)
     serve(own order)
-    0`, out: "tiramisu: 2\ntiramisu: 3\nServed tiramisu" },
+    0`, out: "pizza: 2\npizza: 3\nServed pizza" },
   moved: { src: `struct Order:
     name: str
 
@@ -45,7 +45,7 @@ fn serve(own order: Order):
     println("Served {order.name}")
 
 fn main() -> i64:
-    order = Order(name: "tiramisu")
+    order = Order(name: "pizza")
     serve(own order)
     serve(own order)
     0`, err: "E0201" },

@@ -1,0 +1,22 @@
+fn total(prices: [f64]) -> f64:
+    var sum = 0.0
+    for p in prices:
+        sum += p
+    sum
+
+fn cheapest(mut prices: [f64]) -> f64:
+    for i in 0..prices.len():
+        for j in i + 1..prices.len():
+            if prices[j] < prices[i]:
+                mut prices.swap(i, j)
+    prices[0]
+
+fn average(prices: [f64]) -> f64:
+    total(prices) / prices.len().to_f64()
+
+fn main():
+    var prices = [4.5, 3.0, 6.0]
+    sum = total(prices)
+    low = cheapest(mut prices)
+    mean = average(prices)
+    println("{prices[0]} {sum} {low} {mean}")

@@ -1,11 +1,22 @@
-<section id="top" class="hero" data-name="Top" data-bg="wine">
-  <p class="soon">Coming soon</p>
-  <h1 data-split>Pick me up.</h1>
-  <div class="in hero-copy">
-    <p class="lead">Tirus is a native programming language for people who read code more often than they write it.</p>
-    <p>It’s built for heavy number work. It runs close to the speed of C and frees memory for you, so you can get on with the maths.</p>
-    <p class="row"><a class="btn" href="#numbers">See it in action</a><a class="btn ghost" href="docs.html">Read the docs</a></p>
+<section id="top" class="hero">
+  <div class="sky"><canvas id="swarm" aria-hidden="true"></canvas></div>
+  <div class="open">
+    <h1>A programming language for people with trust issues.</h1>
+    <p class="lead">Your AI writes code faster than you can check it. Tirus is a compiled language built for the checking: short to read, strict about mistakes, and fast.</p>
+    <p class="row"><a class="btn" href="#break">Try to break it</a><a class="link" href="docs.html">Read the docs</a></p>
+    <p class="small">Coming soon, for Windows and Linux.</p>
   </div>
-  <div class="stage" data-pose="hero" data-say="Careful, I’m fresh out of the fridge."></div>
-  <p class="poke in">This is Misu. Go on, poke her.</p>
+  <div class="bench" id="break">
+    <h2>This is all the code behind those 10,000 points.</h2>
+    <p>Go on, sabotage it.</p>
+    <div class="picks" role="group" aria-label="Ways to break the program">
+      <button data-break="mut">Hide a change</button>
+      <button data-break="race">Make the cores collide</button>
+      <button data-break="end">Read past the end</button>
+    </div>
+    <pre class="code" tabindex="0" aria-label="swarm.tirus"><code id="code"></code></pre>
+    <div class="result" id="result" aria-live="polite"><pre id="out"></pre><p id="why"></p></div>
+    <p class="row"><button class="btn" id="run">Run it again</button></p>
+    <p class="small">The code and messages are real Tirus. Your browser draws the points with JavaScript, using the same equations.</p>
+  </div>
 </section>

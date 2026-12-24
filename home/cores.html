@@ -1,0 +1,10 @@
+<section class="cores yellow" id="cores">
+  <h2><span>for</span> <span class="plus">par for</span></h2>
+  <p class="lead">One extra word, and the loop runs on all your cores. If the loop could have a data race, it won’t compile.</p>
+  <div class="clocks">
+    <div><b>Multi-core</b><div class="bar"><i id="barmany"></i></div><output id="many" aria-live="off">4.0 s</output></div>
+    <div><b>One core</b><div class="bar"><i id="barone"></i></div><output id="one" aria-live="off">32.4 s</output></div>
+  </div>
+  <p id="wait" aria-live="polite">These are measured times: 8,000 bodies pulling on each other, and the same answer both times.</p>
+  <p class="row"><button class="btn" id="clock">Run it in real time</button></p>
+</section>

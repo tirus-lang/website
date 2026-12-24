@@ -1,28 +1,28 @@
-// The four programs racing: each bar shows how far that language gets by the time the fastest one finishes
+// Four lanes that fill at the measured speeds, and the four programs behind them
+import { COMPARE } from "../data/compare.js";
 import { race } from "../data/race.js";
-import { $, el, still } from "../lib/dom.js";
+import { $, choose, still, whenSeen } from "../lib/dom.js";
+import { paint } from "../lib/paint.js";
 
-const box = $("#times"), fastest = Math.max(...Object.values(race)), LENGTH = 1600; // the race on screen, in ms
-const bars = Object.entries(race).map(([name, speed]) => {
-  const times = (speed === 1 ? 1 : speed.toFixed(1)) + "×";
-  const row = el("div", { innerHTML: `<b>${name}</b><i></i><span>${times}</span>` });
-  row.dataset.lang = name; row.setAttribute("role", "img"); row.setAttribute("aria-label", `${name}: ${times} the speed of Python`);
-  box.append(row);
-  return { bar: $("i", row), reach: speed / fastest * 100 };
-});
+const FIRST = 3; // seconds the winner takes on screen
+const NOTES = {
+  Tirus: "The plain loop, one point at a time. No rewrite for speed needed.",
+  Python: "Short and tidy, but you think in whole arrays instead of points. Many problems don’t fit that shape.",
+  C: "A plain loop too. C doesn’t check your array bounds.",
+  Rust: "Safe and quick. For the top speed, you’d split the points into three lists yourself.",
+};
+const best = Math.max(...Object.values(race));
+const order = Object.keys(race).sort((a, b) => race[b] - race[a]);
 
-const show = part => bars.forEach(({ bar, reach }) => bar.style.width = reach * part + "%");
-let run = 0;
-function start() {
-  const me = ++run, from = performance.now();
-  if (still) return show(1);
-  (function tick() {
-    if (me !== run) return; // started again
-    const part = Math.min(1, (performance.now() - from) / LENGTH); show(part);
-    if (part < 1) requestAnimationFrame(tick);
-  })();
+$("#lanes").innerHTML = order.map(name => `<li${name === "Tirus" ? ' class="us"' : ""}><b>${name}</b><div class="lane"><i style="--time:${(FIRST * best / race[name]).toFixed(2)}s;--share:${(race[name] / best * 100).toFixed(1)}%"></i></div><strong>${race[name] === 1 ? "1×" : race[name].toFixed(1) + "×"}</strong></li>`).join("");
+function run() {
+  const lanes = $("#lanes");
+  lanes.classList.remove("go");
+  void lanes.offsetWidth; // restarts the animation
+  lanes.classList.add("go");
 }
-show(0);
-$("#again").onclick = start;
-const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { start(); seen.disconnect(); } }, { threshold: .9 });
-seen.observe(box);
+if (still) $("#again").hidden = true;
+else { $("#again").onclick = run; whenSeen($("#lanes"), run); }
+
+$("#langs").innerHTML = Object.keys(NOTES).map(n => `<button data-lang="${n}">${n}</button>`).join("");
+choose("lang", name => { $("#versus").innerHTML = paint(COMPARE[name], name); $("#langnote").textContent = NOTES[name]; }, "Tirus");

@@ -4,28 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Tirus</title>
+<meta name="description" content="This page does not exist.">
 <!-- The host shows this page at any depth, so every link starts from the site's root: /website/ on GitHub Pages, / everywhere else. -->
 <script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/website/' : '/') + '">')</script>
 {{ shared/head.html }}
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/nav.css">
-<link rel="stylesheet" href="css/buttons.css">
-<link rel="stylesheet" href="css/misu.css">
-<link rel="stylesheet" href="css/hero.css">
-<script>document.documentElement.classList.add('js')</script>
-{{ shared/three.html }}
+<link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-<a class="skip" href="#lost" onclick="location.hash='lost';return false">Skip to content</a>
-<canvas id="slice" aria-hidden="true"></canvas>
-<p id="say" aria-hidden="true"></p>
-
 {{ shared/header.html }}
-
 <main>
-{{ lost/eaten.html }}
+<section class="lost">
+  <h1>Index out of bounds.</h1>
+  <p class="lead">There’s no page at this address. We stopped here instead of guessing.</p>
+  <p class="row"><a class="btn" href="index.html">Back to the start</a><a class="link" href="docs.html">Read the docs</a></p>
+</section>
 </main>
-<script type="module" src="js/lost.js"></script>
+{{ shared/footer.html }}
 </body>
 </html>
