@@ -4,6 +4,7 @@
     <div>
       <p>Your code says <code>b.x</code>, as if each point were one neat bundle. In memory, a <code>slab</code> keeps all the <code>x</code> values together, then all the <code>y</code>, then all the <code>z</code>. The processor can load several at once with SIMD instructions.</p>
       <p>You can do this in C or Rust by restructuring your program. Rust then ties with Tirus. Here, it’s one word: <code>slab</code>.</p>
+      <p class="small">Why isn’t this the default in C or Rust? Their code can point at a whole struct, so its fields have to sit together. That’s also better when you need one whole point at a time, so Tirus has ordinary lists too.</p>
     </div>
   </div>
   <div class="memory" id="memory" role="img" aria-label="Memory cells. A list of structs stores x, y, z, x, y, z. A slab stores every x, then every y, then every z."></div>

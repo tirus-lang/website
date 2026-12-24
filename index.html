@@ -71,20 +71,21 @@
   </div>
 </section>
 
-<div class="blend" style="--from:#fff;--to:#000"></div>
+<div class="gap" data-pattern="waves" style="--from:#fff;--to:#000" aria-hidden="true"></div>
 <section class="layout" id="layout">
   <div class="beside">
     <h2>The trick is where the numbers sit.</h2>
     <div>
       <p>Your code says <code>b.x</code>, as if each point were one neat bundle. In memory, a <code>slab</code> keeps all the <code>x</code> values together, then all the <code>y</code>, then all the <code>z</code>. The processor can load several at once with SIMD instructions.</p>
       <p>You can do this in C or Rust by restructuring your program. Rust then ties with Tirus. Here, it’s one word: <code>slab</code>.</p>
+      <p class="small">Why isn’t this the default in C or Rust? Their code can point at a whole struct, so its fields have to sit together. That’s also better when you need one whole point at a time, so Tirus has ordinary lists too.</p>
     </div>
   </div>
   <div class="memory" id="memory" role="img" aria-label="Memory cells. A list of structs stores x, y, z, x, y, z. A slab stores every x, then every y, then every z."></div>
   <div class="tabs" role="group" aria-label="Memory layout"><button data-layout="list">List of structs</button><button data-layout="slab">Tirus slab</button></div>
 </section>
 
-<div class="blend" style="--from:#000;--to:#9cc7ff"></div>
+<div class="gap" data-pattern="bubbles" style="--from:#000;--to:#9cc7ff" aria-hidden="true"></div>
 <section class="review sky-blue" id="review">
   <div class="beside">
     <div>
@@ -105,22 +106,26 @@
     <div>
       <h3>Now try it in Tirus.</h3>
       <p>If a function can change an argument you pass it, the call has to say <code>mut</code>. Leave it out, and the program doesn’t compile.</p>
-      <p class="small">Python has no such mark: any function can change a list you pass in. Rust does, with <code>&amp;mut</code>.</p>
+      <p class="small">Rust marks the call too, with <code>&amp;mut</code>. Python and many others don’t, because it keeps calls shorter to write. We chose the extra word: when AI does the writing, your time goes into reading.</p>
     </div>
     <pre class="code" tabindex="0"><code id="honest"></code></pre>
   </div>
 </section>
 
-<div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="gap" data-pattern="scales" style="--from:#9cc7ff;--to:#000" aria-hidden="true"></div>
 <section class="own" id="own">
-  <p class="small">Every line in that wall is level. Your eyes disagree, which is why a compiler does the checking.</p>
-  <pre class="giant" tabindex="0"><code>letter = <q>"Dear compiler"</q>
-send(<b>own</b> letter)
-<s>println(letter)</s></code></pre>
+  <h2>Give it away, and you can’t use it.</h2>
+  <p class="lead">Using memory after it has been freed is a classic cause of crashes and security holes. In Tirus, that mistake doesn’t compile.</p>
+  <ol class="steps">
+    <li><code>letter = <q>"Dear compiler"</q></code> <span>You own the letter.</span></li>
+    <li><code>send(<b>own</b> letter)</code> <span>You give it to <code>send</code>, which frees it when it’s done.</span></li>
+    <li><code><s>println(letter)</s></code> <span>It’s gone, so this line is a compile error.</span></li>
+  </ol>
   <div class="beside">
     <div>
-      <h2>Gone means gone.</h2>
-      <p><code>own</code> hands the letter over to <code>send</code>, so using it afterwards is a compile error. A value has one owner unless you ask for <code>Shared</code>, and its memory is freed when that owner goes out of scope. There’s no garbage collector, and nothing to free by hand.</p>
+      <h3>So who frees the memory?</h3>
+      <p>The compiler works it out. Every value has one owner, and its memory is freed when that owner goes out of scope. There’s no garbage collector, and nothing to free by hand. If a value needs several owners, ask for <code>Shared</code>.</p>
+      <p class="small">Python, Java and Go use a garbage collector instead: easier to write for, but it costs memory and time while the program runs. C leaves it to you. Rust made ownership popular, and we chose it too. The price is that you sometimes have to copy a value or rearrange your code.</p>
     </div>
     <div>
       <div class="tabs" role="group" aria-label="Show the error for"><button data-for="you">The error for you</button><button data-for="ai">The error for your AI</button></div>
@@ -130,7 +135,7 @@ send(<b>own</b> letter)
   </div>
 </section>
 
-<div class="flood" style="--from:#000;--to:#ffd60a" aria-hidden="true"><canvas id="tunnel"></canvas></div>
+<div class="gap" data-pattern="split" style="--from:#000;--to:#ffd60a" aria-hidden="true"></div>
 <section class="cores yellow" id="cores">
   <h2><span>for</span> <span class="plus">par for</span></h2>
   <p class="lead">One extra word, and the loop runs on all your cores. If the loop could have a data race, it won’t compile.</p>
@@ -139,10 +144,31 @@ send(<b>own</b> letter)
     <div><b>One core</b><div class="bar"><i id="barone"></i></div><output id="one" aria-live="off">32.4 s</output></div>
   </div>
   <p id="wait" aria-live="polite">These are measured times: 8,000 bodies pulling on each other, and the same answer both times.</p>
-  <p class="row"><button class="btn" id="clock">Run it in real time</button></p>
+  <p class="row"><button class="btn" id="clock">Replay it in real time</button></p>
+  <div class="exact">
+    <h3>The same answer on any number of cores, down to the last bit.</h3>
+    <p>Computers round decimal numbers, so adding them in a different order can change the last digits. Pick a number of cores, and your browser adds up a million fractions (1/1 + 1/2 + 1/3 and so on), split the way that many cores would split them.</p>
+    <div class="tabs" role="group" aria-label="Number of cores"><button data-cores="1">1 core</button><button data-cores="2">2 cores</button><button data-cores="4">4 cores</button><button data-cores="8">8 cores</button></div>
+    <dl class="sums" id="sums">
+      <div><dt>The usual way: each core adds its share</dt><dd id="usualsum">14.392726722864989</dd></div>
+      <div><dt>The Tirus way: always in the same order</dt><dd id="tirussum">14.392726722865724</dd></div>
+    </dl>
+    <p id="sumnote" aria-live="polite"></p>
+    <p class="small">Your browser adds the shares one after another, so it works on any computer, however many cores it has. The Tirus line follows the same steps as a real Tirus program and ends in the same digits.</p>
+    <div class="beside">
+      <div>
+        <h4>Who needs this?</h4>
+        <p>Most programs never notice. It matters when tiny differences grow, as in weather and orbit simulations, or pile up, as in long signal and phase calculations. It also helps when a test compares two runs. The rounding is still there, but it’s the same every time.</p>
+      </div>
+      <div>
+        <h4>Why doesn’t everyone do it?</h4>
+        <p>OpenMP for C and Rayon for Rust both say that the order of a parallel sum isn’t fixed. That leaves them free to add up the parts in whatever order they finish. We gave up that freedom, because a bug is much easier to find when the answer doesn’t move.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<div class="blend" style="--from:#ffd60a;--to:#fff"></div>
+<div class="gap" data-pattern="dots" style="--from:#ffd60a;--to:#fff" aria-hidden="true"></div>
 <section class="dots paper" id="speed">
   <h2>90% of C’s speed.<br>100% of the checks.</h2>
   <dl class="averages" id="averages"></dl>
@@ -159,7 +185,7 @@ send(<b>own</b> letter)
   <p id="score" aria-live="polite"></p>
   <p><a href="benchmarks.html">See the times and how we measured</a></p>
 </section>
-<div class="blend blinds" style="--from:#fff;--to:#000"></div>
+<div class="gap" data-pattern="threads" style="--from:#fff;--to:#000" aria-hidden="true"></div>
 
 <section class="fit" id="fit">
   <h2>When to use it, and when to walk away.</h2>
@@ -200,7 +226,7 @@ fn main():
   <p class="lead">One file, one command, no project to set up.</p>
   <p class="row"><a class="btn" href="docs.html#start">Read the tutorial</a><span>Downloads are coming soon, for Windows and Linux.</span></p>
 </section>
-<div class="blend blinds" style="--from:#9cc7ff;--to:#000"></div>
+<div class="gap" data-pattern="liquid" style="--from:#9cc7ff;--to:#000" aria-hidden="true"></div>
 </main>
 <footer>
   <a class="brand" href="index.html"><img src="mark.svg" alt="" width="34" height="34">Tirus</a>

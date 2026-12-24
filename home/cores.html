@@ -6,5 +6,26 @@
     <div><b>One core</b><div class="bar"><i id="barone"></i></div><output id="one" aria-live="off">32.4 s</output></div>
   </div>
   <p id="wait" aria-live="polite">These are measured times: 8,000 bodies pulling on each other, and the same answer both times.</p>
-  <p class="row"><button class="btn" id="clock">Run it in real time</button></p>
+  <p class="row"><button class="btn" id="clock">Replay it in real time</button></p>
+  <div class="exact">
+    <h3>The same answer on any number of cores, down to the last bit.</h3>
+    <p>Computers round decimal numbers, so adding them in a different order can change the last digits. Pick a number of cores, and your browser adds up a million fractions (1/1 + 1/2 + 1/3 and so on), split the way that many cores would split them.</p>
+    <div class="tabs" role="group" aria-label="Number of cores"><button data-cores="1">1 core</button><button data-cores="2">2 cores</button><button data-cores="4">4 cores</button><button data-cores="8">8 cores</button></div>
+    <dl class="sums" id="sums">
+      <div><dt>The usual way: each core adds its share</dt><dd id="usualsum">14.392726722864989</dd></div>
+      <div><dt>The Tirus way: always in the same order</dt><dd id="tirussum">14.392726722865724</dd></div>
+    </dl>
+    <p id="sumnote" aria-live="polite"></p>
+    <p class="small">Your browser adds the shares one after another, so it works on any computer, however many cores it has. The Tirus line follows the same steps as a real Tirus program and ends in the same digits.</p>
+    <div class="beside">
+      <div>
+        <h4>Who needs this?</h4>
+        <p>Most programs never notice. It matters when tiny differences grow, as in weather and orbit simulations, or pile up, as in long signal and phase calculations. It also helps when a test compares two runs. The rounding is still there, but it’s the same every time.</p>
+      </div>
+      <div>
+        <h4>Why doesn’t everyone do it?</h4>
+        <p>OpenMP for C and Rayon for Rust both say that the order of a parallel sum isn’t fixed. That leaves them free to add up the parts in whatever order they finish. We gave up that freedom, because a bug is much easier to find when the answer doesn’t move.</p>
+      </div>
+    </div>
+  </div>
 </section>

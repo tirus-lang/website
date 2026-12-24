@@ -17,27 +17,27 @@
 <div class="flood small-only" style="--from:#000;--to:#fff" aria-hidden="true"><canvas data-tilt="0"></canvas></div>
 {{ home/race.html }}
 
-<div class="blend" style="--from:#fff;--to:#000"></div>
+<div class="gap" data-pattern="waves" style="--from:#fff;--to:#000" aria-hidden="true"></div>
 {{ home/layout.html }}
 
-<div class="blend" style="--from:#000;--to:#9cc7ff"></div>
+<div class="gap" data-pattern="bubbles" style="--from:#000;--to:#9cc7ff" aria-hidden="true"></div>
 {{ home/review.html }}
 
-<div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="gap" data-pattern="scales" style="--from:#9cc7ff;--to:#000" aria-hidden="true"></div>
 {{ home/own.html }}
 
-<div class="flood" style="--from:#000;--to:#ffd60a" aria-hidden="true"><canvas id="tunnel"></canvas></div>
+<div class="gap" data-pattern="split" style="--from:#000;--to:#ffd60a" aria-hidden="true"></div>
 {{ home/cores.html }}
 
-<div class="blend" style="--from:#ffd60a;--to:#fff"></div>
+<div class="gap" data-pattern="dots" style="--from:#ffd60a;--to:#fff" aria-hidden="true"></div>
 {{ home/dots.html }}
-<div class="blend blinds" style="--from:#fff;--to:#000"></div>
+<div class="gap" data-pattern="threads" style="--from:#fff;--to:#000" aria-hidden="true"></div>
 
 {{ home/fit.html }}
 
 <div class="flood" style="--from:#000;--to:#9cc7ff" aria-hidden="true"><canvas data-tilt="0.75"></canvas></div>
 {{ home/start.html }}
-<div class="blend blinds" style="--from:#9cc7ff;--to:#000"></div>
+<div class="gap" data-pattern="liquid" style="--from:#9cc7ff;--to:#000" aria-hidden="true"></div>
 </main>
 {{ shared/footer.html }}
 <script type="module" src="js/home.js"></script>

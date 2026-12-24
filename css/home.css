@@ -28,8 +28,9 @@
 .flood canvas { position: sticky; top: 0; display: block; width: 100%; height: 100svh; color: var(--to) }
 .flood.small-only { display: none }
 
-/* Dots that grow until they are the next background */
-.blend { position: relative; height: 252px; background: linear-gradient(var(--from) 80%,var(--to) 80%); margin: -1px 0 }
+/* The patterns between sections (js/home/patterns.js) */
+.gap { height: 280px; background: var(--from); margin: -1px 0 }
+.gap canvas { display: block; width: 100%; height: 100% }
 
 .race h2 { max-width: 15em }
 .lanes { list-style: none; padding: 0; margin: 50px 0 14px; display: grid; gap: 14px }
@@ -62,16 +63,21 @@
 .after { margin-top: clamp(50px,7vw,90px); align-items: center }
 .after p { margin-top: 14px }
 
-/* Every line in this wall is level */
-.wall { height: 252px; display: grid; background: #6f7f92; row-gap: 3px }
-.wall i { background: repeating-linear-gradient(90deg,#000 0 42px,#9cc7ff 42px 84px) }
-.wall i:nth-child(4n+2), .wall i:nth-child(4n) { background-position-x: 14px }
-.wall i:nth-child(4n+3) { background-position-x: 28px }
-.own { padding-top: 34px!important }
-.giant { font: 700 clamp(1.15rem,4.5vw,4.3rem)/1.35 var(--mono); letter-spacing: -.05em; margin: 60px 0 80px; overflow-x: auto }
-.giant code { font: inherit } .giant b { color: var(--check) } .giant q { quotes: none }
-.giant s { color: #7d7d7d; text-decoration: line-through; text-decoration-thickness: .09em; text-decoration-color: var(--check) }
-.own h2 + p { margin-top: 24px }
+.exact { margin-top: 110px }
+#sumnote { margin-top: 24px }
+.exact h3 + p { margin-top: 14px }
+.exact h4 { margin: 0; font-size: 1.05rem; font-weight: 600 }
+.exact .beside { margin-top: 44px } .exact .beside p { font-size: .95rem; margin-top: 8px }
+.sums { margin: 30px 0 0 } .sums div + div { margin-top: 22px }
+.sums dd { margin: 0; font: 700 clamp(1.45rem,5.2vw,4.4rem)/1.15 var(--mono); letter-spacing: -.04em }
+.sums b { color: var(--check) }
+.beside .small { margin-top: 18px }
+.steps { list-style: none; margin: 56px 0 72px; padding: 0 }
+.steps li { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 8px 4vw; align-items: center; padding: 22px 0; border-top: 1px solid #444 }
+.steps li > code { font: 700 clamp(1.15rem,3vw,2.7rem)/1.3 var(--mono); letter-spacing: -.04em; background: none; padding: 0 }
+.steps b { color: var(--check) } .steps q { quotes: none }
+.steps s { color: #8a8a8a; text-decoration: line-through; text-decoration-thickness: .09em; text-decoration-color: var(--check) }
+.own h2 + p, .own h3 + p { margin-top: 24px }
 .own .tabs { margin-top: 0 }
 .message { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 8em; font-size: .92rem; color: #ff8a70 }
 
@@ -126,7 +132,7 @@
   .terminal pre { padding: 20px } .terminal pre + pre { border-left: 0; border-top: 1px solid #555 }
   .lanes li { grid-template-columns: 3.6em minmax(0,1fr) 2.6em; gap: 8px }
   .plot li { grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; padding-top: 12px } .plot div { grid-row: 2; grid-column: 1/-1; height: 34px }
-  .wall { height: 168px }
+  .steps li { grid-template-columns: minmax(0,1fr) }
 }
 @media (prefers-reduced-motion:reduce) {
   .hero::after, .flood, .flood.small-only { display: none }

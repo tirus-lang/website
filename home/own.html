@@ -1,12 +1,16 @@
 <section class="own" id="own">
-  <p class="small">Every line in that wall is level. Your eyes disagree, which is why a compiler does the checking.</p>
-  <pre class="giant" tabindex="0"><code>letter = <q>"Dear compiler"</q>
-send(<b>own</b> letter)
-<s>println(letter)</s></code></pre>
+  <h2>Give it away, and you can’t use it.</h2>
+  <p class="lead">Using memory after it has been freed is a classic cause of crashes and security holes. In Tirus, that mistake doesn’t compile.</p>
+  <ol class="steps">
+    <li><code>letter = <q>"Dear compiler"</q></code> <span>You own the letter.</span></li>
+    <li><code>send(<b>own</b> letter)</code> <span>You give it to <code>send</code>, which frees it when it’s done.</span></li>
+    <li><code><s>println(letter)</s></code> <span>It’s gone, so this line is a compile error.</span></li>
+  </ol>
   <div class="beside">
     <div>
-      <h2>Gone means gone.</h2>
-      <p><code>own</code> hands the letter over to <code>send</code>, so using it afterwards is a compile error. A value has one owner unless you ask for <code>Shared</code>, and its memory is freed when that owner goes out of scope. There’s no garbage collector, and nothing to free by hand.</p>
+      <h3>So who frees the memory?</h3>
+      <p>The compiler works it out. Every value has one owner, and its memory is freed when that owner goes out of scope. There’s no garbage collector, and nothing to free by hand. If a value needs several owners, ask for <code>Shared</code>.</p>
+      <p class="small">Python, Java and Go use a garbage collector instead: easier to write for, but it costs memory and time while the program runs. C leaves it to you. Rust made ownership popular, and we chose it too. The price is that you sometimes have to copy a value or rearrange your code.</p>
     </div>
     <div>
       <div class="tabs" role="group" aria-label="Show the error for"><button data-for="you">The error for you</button><button data-for="ai">The error for your AI</button></div>
